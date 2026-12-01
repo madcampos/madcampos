@@ -1,5 +1,5 @@
 @layer page {
-	dl {
+	main dl {
 		display: flex;
 		flex-wrap: wrap;
 		gap: var(--size-3);
