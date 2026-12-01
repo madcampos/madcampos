@@ -1,11 +1,6 @@
 minimumReleaseAge: 10080
 minimumReleaseAgeExclude:
   - "web-features"
-  - "wrangler"
-  - "workerd"
-  - "miniflare"
-  - "@cloudflare/*"
-  - "@mad-c/config"
 trustPolicy: "no-downgrade"
 trustPolicyExclude:
   - "chokidar@4.0.3"
@@ -16,3 +11,6 @@ engineStrict: false
 ignorePnpmfile: true
 blockExoticSubdeps: true
 allowBuilds:
+permissions:
+  varlock:
+    skills: false
