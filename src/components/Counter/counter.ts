@@ -21,7 +21,7 @@ export class HitCounter extends HTMLElement implements CustomElement {
 	readonly #MAX_LENGTH = 5;
 	readonly #MAX_RETRIES = 3;
 	// 1 hour
-	readonly #MIN_CHECK_INTERVAL_SEC = 60 * 60;
+	readonly #MIN_CHECK_INTERVAL_SEC = 1000 * 60 * 60;
 
 	#visitData: HitCountResponse = {
 		url: document.location.pathname,

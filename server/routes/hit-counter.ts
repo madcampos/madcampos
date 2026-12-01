@@ -99,12 +99,12 @@ export async function incrementVisitorCount(request: Request) {
 
 		const recentVisit = await env.Database.prepare(/* sql */ `
 			SELECT id, timestamp
-			FROM visits
+			FROM visitors
 			WHERE
 				id = ?
 			ORDER BY timestamp DESC
 			LIMIT 1
-		`).bind(url, visitorId).first<Pick<VisitRecord, 'id' | 'timestamp'>>();
+		`).bind(visitorId).first<Pick<VisitRecord, 'id' | 'timestamp'>>();
 
 		const recentTimestamp = Temporal.Instant.from(recentVisit?.timestamp ?? new Date().toISOString());
 		const tirtyMinutesAgo = Temporal.Now.instant().subtract({ minutes: 30 });
@@ -117,7 +117,7 @@ export async function incrementVisitorCount(request: Request) {
 
 		const results = await env.Database.batch([
 			env.Database.prepare(/* sql */ `
-				INSERT INTO visits (id, timestamp)
+				INSERT INTO visitors (id, timestamp)
 				VALUES (?, strftime('%Y-%m-%dT%H:%M:%SZ', 'now', 'utc'))
 				ON CONFLICT(id) DO UPDATE SET
 					timestamp = strftime('%Y-%m-%dT%H:%M:%SZ', 'now', 'utc')
