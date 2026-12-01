@@ -467,6 +467,12 @@
 					"title": "CSS Curiosities of the Past",
 					"description": "Historical look of some browser hacks and antique techniques.",
 					"type": "article"
+				},
+				{
+					"url": "https://blog.kizu.dev/lh-is-not-the-actual-line-height/",
+					"title": "`lh` is Not The Actual Line Height",
+					"description": "Interesting nuance about using the `lh` unit.",
+					"type": "article"
 				}
 			]
 		},
