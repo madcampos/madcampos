@@ -28,18 +28,35 @@ interface LongTask {
 	duration: number;
 }
 
+type PageStatMetric =
+	| 'firstContentfulPaint'
+	| 'largestContentfulPaint'
+	| 'cumulativeLayoutShift'
+	| 'interactionToNextPaint'
+	| 'timeToFirstByte'
+	| 'load'
+	| 'totalBlockingTime';
+
 export class PageStats extends HTMLElement implements CustomElement {
-	readonly #PREVIOUS_SHIFT_GAP_MS = 1000;
-	readonly #LAYOUT_SHIFT_THRESHOLD_MS = 5000;
+	static readonly #PREVIOUS_SHIFT_GAP_MS = 1000;
+	static readonly #LAYOUT_SHIFT_THRESHOLD_MS = 5000;
 
-	#observers = new Set<PerformanceObserver>();
-	#firstContentfulPaint = 0;
-	#largestContentfulPaint = 0;
-	#layoutShifts = new Map<string, Pick<LayoutShift, 'startTime' | 'value'>>();
-	#interactions = new Map<number, number>();
-	#longTasks = new Map<string, LongTask>();
+	static #observers = new Set<PerformanceObserver>();
+	static #layoutShifts = new Map<string, Pick<LayoutShift, 'startTime' | 'value'>>();
+	static #interactions = new Map<number, number>();
+	static #longTasks = new Map<string, LongTask>();
 
-	#addPerformanceObserver(options: PerformanceObserverInit, callback: PerformanceObserverCallback) {
+	static #metrics: Record<PageStatMetric, number> = {
+		firstContentfulPaint: 0,
+		largestContentfulPaint: 0,
+		cumulativeLayoutShift: 0,
+		interactionToNextPaint: 0,
+		timeToFirstByte: 0,
+		load: 0,
+		totalBlockingTime: 0
+	};
+
+	static #addPerformanceObserver(options: PerformanceObserverInit, callback: PerformanceObserverCallback) {
 		if (!PerformanceObserver.supportedEntryTypes.includes(options.type ?? '')) {
 			return;
 		}
@@ -47,82 +64,37 @@ export class PageStats extends HTMLElement implements CustomElement {
 		const observer = new PerformanceObserver(callback);
 
 		observer.observe(options);
-		this.#observers.add(observer);
+		PageStats.#observers.add(observer);
 	}
 
-	#observeFirstContentfulPaint() {
+	static #observeFirstContentfulPaint() {
 		const options: PerformanceObserverInit = { type: 'paint', buffered: true };
 		const callback: PerformanceObserverCallback = ({ getEntries }) => {
 			const fcp = getEntries().find(({ name }) => name === 'first-contentful-paint');
 
 			if (fcp) {
-				this.#firstContentfulPaint = fcp.startTime;
+				PageStats.#metrics.firstContentfulPaint = fcp.startTime;
 			}
 		};
 
-		this.#addPerformanceObserver(options, callback);
+		PageStats.#addPerformanceObserver(options, callback);
 	}
 
-	#observeLargestContentfulPaint() {
+	static #observeLargestContentfulPaint() {
 		const options: PerformanceObserverInit = { type: 'largest-contentful-paint', buffered: true };
 		const callback: PerformanceObserverCallback = ({ getEntries }) => {
 			const lcp = getEntries().at(-1);
 
 			if (lcp) {
-				this.#largestContentfulPaint = lcp.startTime;
+				PageStats.#metrics.largestContentfulPaint = lcp.startTime;
 			}
 		};
 
-		this.#addPerformanceObserver(options, callback);
+		PageStats.#addPerformanceObserver(options, callback);
 	}
 
-	#observeLayoutShift() {
-		const options: PerformanceObserverInit = { type: 'layout-shift', buffered: true };
-		const callback: PerformanceObserverCallback = ({ getEntries }) => {
-			const entries = getEntries().filter((entry) => entry instanceof LayoutShift);
-			for (const entry of entries) {
-				this.#layoutShifts.set(`${entry.startTime}:${entry.value}`, {
-					startTime: entry.startTime,
-					value: entry.value
-				});
-			}
-		};
-
-		this.#addPerformanceObserver(options, callback);
-	}
-
-	#observeInteraction() {
-		const options: PerformanceObserverInit & { durationThreshold: number } = {
-			type: 'event',
-			buffered: true,
-			durationThreshold: 16
-		};
-		const callback: PerformanceObserverCallback = ({ getEntries }) => {
-			const entries = getEntries().filter((entry) => entry instanceof PerformanceEventTiming);
-			for (const entry of entries) {
-				this.#interactions.set(
-					entry.interactionId,
-					Math.max(this.#interactions.get(entry.interactionId) ?? 0, entry.duration)
-				);
-			}
-		};
-
-		this.#addPerformanceObserver(options, callback);
-	}
-
-	#observeLongTasks() {
-		const options: PerformanceObserverInit = { type: 'longtask', buffered: true };
-		const callback: PerformanceObserverCallback = ({ getEntries }) => {
-			for (const { startTime, duration } of getEntries()) {
-				this.#longTasks.set(`${startTime}:${duration}`, { startTime, duration });
-			}
-		};
-
-		this.#addPerformanceObserver(options, callback);
-	}
-
-	#getCumulativeLayoutShift() {
-		const shifts = [...this.#layoutShifts.values()].sort((first, second) => first.startTime - second.startTime);
+	static #getCumulativeLayoutShift() {
+		const shifts = [...PageStats.#layoutShifts.values()].sort((first, second) => first.startTime - second.startTime);
 		let maxSessionValue = 0;
 		let sessionValue = 0;
 		let sessionStart: number | undefined = undefined;
@@ -131,8 +103,8 @@ export class PageStats extends HTMLElement implements CustomElement {
 		for (const shift of shifts) {
 			sessionStart ??= shift.startTime;
 
-			const hasMoreThanPrevShiftGap = shift.startTime - previousShiftTime > this.#PREVIOUS_SHIFT_GAP_MS;
-			const isOverThresholdFromStart = shift.startTime - sessionStart > this.#LAYOUT_SHIFT_THRESHOLD_MS;
+			const hasMoreThanPrevShiftGap = shift.startTime - previousShiftTime > PageStats.#PREVIOUS_SHIFT_GAP_MS;
+			const isOverThresholdFromStart = shift.startTime - sessionStart > PageStats.#LAYOUT_SHIFT_THRESHOLD_MS;
 
 			if (hasMoreThanPrevShiftGap || isOverThresholdFromStart) {
 				sessionValue = shift.value;
@@ -147,8 +119,58 @@ export class PageStats extends HTMLElement implements CustomElement {
 		return maxSessionValue;
 	}
 
-	#getTotalBlockingTime(startTime: number, endTime: number) {
-		return [...this.#longTasks.values()].reduce((total, task) => {
+	static #observeLayoutShift() {
+		const options: PerformanceObserverInit = { type: 'layout-shift', buffered: true };
+		const callback: PerformanceObserverCallback = ({ getEntries }) => {
+			const entries = getEntries().filter((entry) => entry instanceof LayoutShift);
+			for (const entry of entries) {
+				PageStats.#layoutShifts.set(`${entry.startTime}:${entry.value}`, {
+					startTime: entry.startTime,
+					value: entry.value
+				});
+			}
+
+			PageStats.#metrics.cumulativeLayoutShift = PageStats.#getCumulativeLayoutShift();
+		};
+
+		PageStats.#addPerformanceObserver(options, callback);
+	}
+
+	static #observeInteraction() {
+		const options: PerformanceObserverInit & { durationThreshold: number } = {
+			type: 'event',
+			buffered: true,
+			durationThreshold: 16
+		};
+		const callback: PerformanceObserverCallback = ({ getEntries }) => {
+			const entries = getEntries().filter((entry) => entry instanceof PerformanceEventTiming);
+			for (const entry of entries) {
+				PageStats.#interactions.set(
+					entry.interactionId,
+					Math.max(PageStats.#interactions.get(entry.interactionId) ?? 0, entry.duration)
+				);
+			}
+
+			const interactions = [...PageStats.#interactions.values()].sort((first, second) => second - first);
+			PageStats.#metrics.interactionToNextPaint = interactions[Math.floor(interactions.length / 50)] ?? 0;
+		};
+
+		PageStats.#addPerformanceObserver(options, callback);
+	}
+
+	static #observeLongTasks() {
+		const options: PerformanceObserverInit = { type: 'longtask', buffered: true };
+		const callback: PerformanceObserverCallback = ({ getEntries }) => {
+			for (const { startTime, duration } of getEntries()) {
+				PageStats.#longTasks.set(`${startTime}:${duration}`, { startTime, duration });
+			}
+		};
+
+		PageStats.#addPerformanceObserver(options, callback);
+	}
+
+	static #getTotalBlockingTime(startTime: number, endTime: number) {
+		return [...PageStats.#longTasks.values()].reduce((total, task) => {
 			if (task.startTime < startTime || task.startTime >= endTime) {
 				return total;
 			}
@@ -157,47 +179,67 @@ export class PageStats extends HTMLElement implements CustomElement {
 		}, 0);
 	}
 
-	#getNavigationTiming() {
-		const navigationTiming = performance.getEntriesByType('navigation').find((perf) => perf instanceof PerformanceNavigationTiming);
+	static #observeNavigationTiming() {
+		const options: PerformanceObserverInit = { type: 'navigation', buffered: true };
+		const callback: PerformanceObserverCallback = ({ getEntries }) => {
+			const navigationTiming = getEntries().find((entry) => entry instanceof PerformanceNavigationTiming);
 
-		return navigationTiming ?? {
-			loadEventEnd: 0,
-			responseStart: 0,
-			startTime: 0
-		} satisfies Pick<PerformanceNavigationTiming, 'startTime' | 'loadEventEnd' | 'responseStart'>;
-	}
+			if (!navigationTiming) {
+				return;
+			}
 
-	getMetrics() {
-		const navigationTiming = this.#getNavigationTiming();
-		const interactions = [...this.#interactions.values()].sort((first, second) => second - first);
-		const blockingEnd = navigationTiming.loadEventEnd;
-
-		return {
-			firstContentfulPaint: this.#firstContentfulPaint,
-			largestContentfulPaint: this.#largestContentfulPaint,
-			cumulativeLayoutShift: this.#getCumulativeLayoutShift(),
-			interactionToNextPaint: interactions[Math.floor(interactions.length / 50)],
-			timeToFirstByte: navigationTiming.responseStart - navigationTiming.startTime,
-			load: navigationTiming.loadEventEnd - navigationTiming.startTime,
-			totalBlockingTime: this.#getTotalBlockingTime(this.#firstContentfulPaint, blockingEnd)
+			PageStats.#metrics.timeToFirstByte = navigationTiming.responseStart - navigationTiming.startTime;
+			PageStats.#metrics.load = navigationTiming.loadEventEnd - navigationTiming.startTime;
+			PageStats.#metrics.totalBlockingTime = PageStats.#getTotalBlockingTime(
+				PageStats.#metrics.firstContentfulPaint,
+				navigationTiming.loadEventEnd
+			);
 		};
+
+		PageStats.#addPerformanceObserver(options, callback);
 	}
 
-	connectedCallback() {
+	static get metrics() {
+		return { ...PageStats.#metrics };
+	}
+
+	static initObservers() {
+		// TODO: check for prerender and skip it
+		// Ref: https://developer.mozilla.org/en-US/docs/Web/API/Document/prerendering
+
 		if (typeof PerformanceObserver === 'undefined') {
 			return;
 		}
 
-		this.#observeFirstContentfulPaint();
-		this.#observeLargestContentfulPaint();
-		this.#observeLayoutShift();
-		this.#observeInteraction();
-		this.#observeLongTasks();
+		if (PageStats.#observers.size) {
+			return;
+		}
+
+		PageStats.#observeFirstContentfulPaint();
+		PageStats.#observeLargestContentfulPaint();
+		PageStats.#observeLayoutShift();
+		PageStats.#observeInteraction();
+		PageStats.#observeLongTasks();
+		PageStats.#observeNavigationTiming();
+	}
+
+	static cleanupObservers() {
+		PageStats.#observers.forEach((observer) => observer.disconnect());
+		PageStats.#observers.clear();
+	}
+
+	// TODO: Implement component rendering
+	// TODO: Split component and observers into different classes?
+	// TODO: Implement rendering update
+	// TODO: Init observers on page init
+	// TODO: collect stats (check if it violates GDPR and other lwas)?
+
+	connectedCallback() {
+		PageStats.initObservers();
 	}
 
 	disconnectedCallback() {
-		this.#observers.forEach((observer) => observer.disconnect());
-		this.#observers.clear();
+		PageStats.cleanupObservers();
 	}
 }
 
