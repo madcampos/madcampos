@@ -5,7 +5,6 @@ interface HitCountResponse {
 	totalVisitors: number;
 	uniqueVisitors: number;
 	url: string;
-	visitTimeAvgInSec: number;
 }
 
 interface StatusResponse {
@@ -23,22 +22,16 @@ export class HitCounter extends HTMLElement implements CustomElement {
 	readonly #MAX_RETRIES = 3;
 	// 1 hour
 	readonly #MIN_CHECK_INTERVAL_SEC = 60 * 60;
-	// 30 minutes
-	readonly #MIN_INCREMENT_TIME_DELTA_SEC = 1;
 
-	#lastChecked = new Date('0000-01-01T00:00:00Z');
 	#visitData: HitCountResponse = {
 		url: document.location.pathname,
 		totalVisitors: 0,
-		uniqueVisitors: 0,
-		visitTimeAvgInSec: 0
+		uniqueVisitors: 0
 	};
 	#retryCount = 0;
 	#updateCallbackRef?: NodeJS.Timeout | number = undefined;
 
 	async #fetchVisits() {
-		this.#lastChecked = new Date();
-
 		if (this.#retryCount <= this.#MAX_RETRIES) {
 			try {
 				const url = new URL(HIT_COUNTER_URL);
@@ -59,29 +52,14 @@ export class HitCounter extends HTMLElement implements CustomElement {
 	}
 
 	async #checkVisitUpdates() {
-		const deltaTimeSec = Math.trunc((new Date().getTime() - this.#lastChecked.getTime()) / 1000);
-		if (deltaTimeSec >= this.#visitData.visitTimeAvgInSec) {
-			await this.#fetchVisits();
-			this.render();
-		}
-
-		const intervalTimeMs = (
-			this.#visitData.visitTimeAvgInSec < this.#MIN_CHECK_INTERVAL_SEC
-				? this.#MIN_CHECK_INTERVAL_SEC
-				: this.#visitData.visitTimeAvgInSec
-		) * 1000;
+		await this.#fetchVisits();
+		this.render();
 
 		clearTimeout(this.#updateCallbackRef);
-		this.#updateCallbackRef = setTimeout(async () => this.#checkVisitUpdates(), intervalTimeMs);
+		this.#updateCallbackRef = setTimeout(async () => this.#checkVisitUpdates(), this.#MIN_CHECK_INTERVAL_SEC);
 	}
 
 	async #fetchNewVisit() {
-		const savedLastIncrement = localStorage.getItem(`visit-${document.location.pathname}`) ?? '0000-01-01T00:00:00Z';
-		const deltaTimeSec = Math.trunc((new Date().getTime() - new Date(savedLastIncrement).getTime()) / 1000);
-		if (deltaTimeSec < this.#MIN_INCREMENT_TIME_DELTA_SEC) {
-			return;
-		}
-
 		try {
 			const url = new URL(HIT_COUNTER_URL);
 

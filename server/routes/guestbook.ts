@@ -1,4 +1,5 @@
 // oxlint-disable typescript/only-throw-error no-console
+import { STATUS_CODES } from '@mad-c/router';
 import { env } from 'cloudflare:workers';
 import { cleanHTMLString } from '../utils/html.ts';
 import {
@@ -7,9 +8,7 @@ import {
 	DEFAULT_HEADERS,
 	ErrorResponse,
 	generateVisitorId,
-	parseRequestMetadata,
-	STATUS_CONFLICT,
-	STATUS_OK
+	parseRequestMetadata
 } from '../utils/index.ts';
 import { TurnstileValidator } from '../utils/turnstile.ts';
 
@@ -94,7 +93,7 @@ export async function getMessages(request: Request) {
 		return new Response(
 			JSON.stringify(data),
 			{
-				status: STATUS_OK,
+				status: STATUS_CODES.OKAY,
 				headers: {
 					...DEFAULT_HEADERS,
 					'Content-Type': 'application/json'
@@ -165,7 +164,7 @@ export async function sendMessage(request: Request) {
 
 		if (recentPost) {
 			console.error({ visitorId, status: 'multiple posts' });
-			throw new ErrorResponse(`Only one post allowed evey 24 hours. Last post: ${recentPost.timestamp}`, STATUS_CONFLICT);
+			throw new ErrorResponse(`Only one post allowed evey 24 hours. Last post: ${recentPost.timestamp}`, STATUS_CODES.CONFLICT);
 		}
 
 		const { success, error } = await env.Database.prepare(/* sql */ `
@@ -192,7 +191,7 @@ export async function sendMessage(request: Request) {
 
 		// oxlint-disable-next-line typescript/no-unnecessary-condition
 		return new Response(JSON.stringify({ success, message: error ?? '+1' } satisfies StatusResponse), {
-			status: STATUS_OK,
+			status: STATUS_CODES.OKAY,
 			headers: {
 				...DEFAULT_HEADERS,
 				'Content-Type': 'application/json'

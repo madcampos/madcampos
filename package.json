@@ -75,7 +75,7 @@
 		}
 	},
 	"dependencies": {
-		"@mad-c/router": "^0.1.1",
+		"@mad-c/router": "^1.1.0",
 		"gl-matrix": "3.4.4",
 		"inapp-spy": "5.0.10",
 		"open-props": "1.7.23",

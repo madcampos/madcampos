@@ -1,9 +1,6 @@
 // oxlint-disable typescript/only-throw-error
+import { STATUS_CODES } from '@mad-c/router';
 import { env } from 'cloudflare:workers';
-
-export const STATUS_OK = 200;
-export const STATUS_BAD_REQUEST = 400;
-export const STATUS_CONFLICT = 409;
 
 export const blockedCountryList = ['IL'];
 
@@ -51,7 +48,7 @@ export interface StatusResponse {
 }
 
 export class ErrorResponse extends Response {
-	constructor(message: string, status = STATUS_BAD_REQUEST) {
+	constructor(message: string, status: number = STATUS_CODES.BAD_REQUEST) {
 		super(
 			JSON.stringify(
 				{
@@ -137,13 +134,14 @@ export async function generateVisitorId({
 	acceptLanguage,
 	country,
 	ipAddress
-}: RequestMetadata) {
+}: RequestMetadata, url?: string) {
 	const data = JSON.stringify({
 		country,
 		ipAddress,
 		accept,
 		acceptLanguage,
-		acceptEncoding
+		acceptEncoding,
+		url
 	});
 	const encoder = new TextEncoder();
 	const dataBuffer = encoder.encode(data);
@@ -153,5 +151,5 @@ export async function generateVisitorId({
 }
 
 export function simpleOptionsResponse() {
-	return new Response(null, { status: STATUS_OK, headers: DEFAULT_HEADERS });
+	return new Response(null, { status: STATUS_CODES.OKAY, headers: DEFAULT_HEADERS });
 }

@@ -1,9 +1,7 @@
 // oxlint-disable typescript/only-throw-error no-console
+import { STATUS_CODES } from '@mad-c/router';
 import { env } from 'cloudflare:workers';
-import { type StatusResponse, DEFAULT_HEADERS, ErrorResponse, generateVisitorId, parseRequestMetadata, STATUS_CONFLICT, STATUS_OK } from '../utils/index.ts';
-
-const MIN_HIT_RESULTS = 2;
-const TOTAL_HIT_RESULTS = 10;
+import { type StatusResponse, DEFAULT_HEADERS, ErrorResponse, generateVisitorId, parseRequestMetadata } from '../utils/index.ts';
 
 interface VisitRecord {
 	id: number;
@@ -15,8 +13,6 @@ interface HitRecord {
 	total_visitors: number;
 	unique_visitors: number;
 	updated_at: string;
-	last_visits: string[];
-	average_visit_time: number;
 }
 
 interface CountResult {
@@ -26,7 +22,6 @@ interface CountResult {
 
 interface HitCountResponse extends CountResult {
 	url: string;
-	visitTimeAvgInSec: number;
 }
 
 function parseUrl(request: Request) {
@@ -57,54 +52,28 @@ function parseUrl(request: Request) {
 	return normalizedPath;
 }
 
-// TODO: update logic/move to DB
-function calculateAverageVisitTime(recentHits: string[]) {
-	let visitTimeAvgInSec = 0;
-
-	// oxlint-disable-next-line typescript/no-unnecessary-condition
-	if (recentHits && recentHits.length >= MIN_HIT_RESULTS) {
-		const timestamps = recentHits.map((result) => new Date(result)).reverse();
-		const intervals: number[] = [];
-
-		for (let i = 1; i < timestamps.length; i++) {
-			const curTime = timestamps[i]?.getTime() ?? 0;
-			const prevTime = timestamps[i - 1]?.getTime() ?? 0;
-
-			intervals.push(curTime - prevTime);
-		}
-
-		const avgMs = intervals.reduce((first, last) => first + last, 0) / intervals.length;
-		// oxlint-disable-next-line no-magic-numbers
-		visitTimeAvgInSec = Math.round(avgMs / 1000);
-	}
-
-	return visitTimeAvgInSec;
-}
-
 export async function getVisitorCount(request: Request) {
 	try {
 		const url = parseUrl(request);
 
-		const { total_visitors = 0, unique_visitors = 0, average_visit_time = 0 } = (await env.Database.prepare(/* sql */ `
+		const { total_visitors = 0, unique_visitors = 0 } = (await env.Database.prepare(/* sql */ `
 			SELECT
 				total_visitors,
-				unique_visitors,
-				average_visit_time
+				unique_visitors
 			FROM hit_counter
 			WHERE url = ?
-		`).bind(url).first<Pick<HitRecord, 'total_visitors' | 'unique_visitors' | 'average_visit_time'>>()) ?? {};
+		`).bind(url).first<Pick<HitRecord, 'total_visitors' | 'unique_visitors'>>()) ?? {};
 
 		return new Response(
 			JSON.stringify(
 				{
 					url,
 					totalVisitors: total_visitors,
-					uniqueVisitors: unique_visitors,
-					visitTimeAvgInSec: average_visit_time
+					uniqueVisitors: unique_visitors
 				} satisfies HitCountResponse
 			),
 			{
-				status: STATUS_OK,
+				status: STATUS_CODES.OKAY,
 				headers: {
 					...DEFAULT_HEADERS,
 					'Content-Type': 'application/json'
@@ -126,22 +95,24 @@ export async function incrementVisitorCount(request: Request) {
 	try {
 		const url = parseUrl(request);
 		const requestMetadata = parseRequestMetadata(request);
-		// TODO: change to hash with url
-		const visitorId = await generateVisitorId(requestMetadata);
+		const visitorId = await generateVisitorId(requestMetadata, url);
 
 		const recentVisit = await env.Database.prepare(/* sql */ `
 			SELECT id, timestamp
 			FROM visits
 			WHERE
 				id = ?
-				AND timestamp > (datetime('now', '-30 minutes', 'utc'))
 			ORDER BY timestamp DESC
 			LIMIT 1
 		`).bind(url, visitorId).first<Pick<VisitRecord, 'id' | 'timestamp'>>();
 
-		if (recentVisit) {
+		const recentTimestamp = Temporal.Instant.from(recentVisit?.timestamp ?? new Date().toISOString());
+		const tirtyMinutesAgo = Temporal.Now.instant().subtract({ minutes: 30 });
+		const isRecentVisit = Temporal.Instant.compare(recentTimestamp, tirtyMinutesAgo) > 0;
+
+		if (isRecentVisit) {
 			console.error({ visitorId, status: 'multiple hits' });
-			return new ErrorResponse(`Only one visit allowed every 30 minutes. Last visit: ${recentVisit.timestamp}`, STATUS_CONFLICT);
+			return new ErrorResponse(`Only one visit allowed every 30 minutes. Last visit: ${recentTimestamp}`, STATUS_CODES.CONFLICT);
 		}
 
 		const results = await env.Database.batch([
@@ -152,7 +123,6 @@ export async function incrementVisitorCount(request: Request) {
 					timestamp = strftime('%Y-%m-%dT%H:%M:%SZ', 'now', 'utc')
 			`).bind(visitorId),
 
-			// TODO: add averaage count
 			env.Database.prepare(/* sql */ `
 				INSERT INTO hit_counter (url, total_visitors, unique_visitors)
 				VALUES (?, 1, 1)
@@ -174,7 +144,7 @@ export async function incrementVisitorCount(request: Request) {
 				} satisfies StatusResponse
 			),
 			{
-				status: STATUS_OK,
+				status: STATUS_CODES.OKAY,
 				headers: {
 					...DEFAULT_HEADERS,
 					'Content-Type': 'application/json'

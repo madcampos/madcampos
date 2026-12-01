@@ -1,6 +1,7 @@
 minimumReleaseAge: 10080
 minimumReleaseAgeExclude:
   - "web-features"
+  - "@mad-c/router@1.1.0"
 trustPolicy: "no-downgrade"
 trustPolicyExclude:
   - "chokidar@4.0.3"

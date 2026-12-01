@@ -14,9 +14,3 @@ CREATE TABLE visitors (
 	id TEXT PRIMARY KEY NOT NULL,
 	timestamp DATETIME NOT NULL
 );
-
-ALTER TABLE hit_counter
-ADD COLUMN last_visits JSON NOT NULL DEFAULT '[]';
-
-ALTER TABLE hit_counter
-ADD COLUMN average_visit_time INTEGER;
