@@ -1,12 +1,10 @@
 ---
 title: Folding Foldables
 summary: Or how I added support for some foldable phone features to this website.
-image:
-imageAlt:
 createdAt: 2026-11-13T11:46:24.674-05:00
 draft: true
-tags:
 ---
+
 As much as I hate how Apple is called "innovative" even though the features they implement are usually around for a few years, they do know how to make some hype.
 
 A foldable iPhone is not different. When it first launched I was wondering if they would support the web APIs for foldables. And they [indeed are supporting them](https://webkit.org/blog/18486/webkit-features-for-safari-27-1/).
