@@ -7,11 +7,7 @@ const TOTAL_HIT_RESULTS = 10;
 
 interface VisitRecord {
 	id: number;
-	url: string;
-	visitor_id: string;
 	timestamp: string;
-	country: string;
-	user_agent: string;
 }
 
 interface HitRecord {
@@ -19,6 +15,8 @@ interface HitRecord {
 	total_visitors: number;
 	unique_visitors: number;
 	updated_at: string;
+	last_visits: string[];
+	average_visit_time: number;
 }
 
 interface CountResult {
@@ -59,44 +57,42 @@ function parseUrl(request: Request) {
 	return normalizedPath;
 }
 
+// TODO: update logic/move to DB
+function calculateAverageVisitTime(recentHits: string[]) {
+	let visitTimeAvgInSec = 0;
+
+	// oxlint-disable-next-line typescript/no-unnecessary-condition
+	if (recentHits && recentHits.length >= MIN_HIT_RESULTS) {
+		const timestamps = recentHits.map((result) => new Date(result)).reverse();
+		const intervals: number[] = [];
+
+		for (let i = 1; i < timestamps.length; i++) {
+			const curTime = timestamps[i]?.getTime() ?? 0;
+			const prevTime = timestamps[i - 1]?.getTime() ?? 0;
+
+			intervals.push(curTime - prevTime);
+		}
+
+		const avgMs = intervals.reduce((first, last) => first + last, 0) / intervals.length;
+		// oxlint-disable-next-line no-magic-numbers
+		visitTimeAvgInSec = Math.round(avgMs / 1000);
+	}
+
+	return visitTimeAvgInSec;
+}
+
 export async function getVisitorCount(request: Request) {
 	try {
 		const url = parseUrl(request);
 
-		const recentHits = await env.Database.prepare(/* sql */ `
-			SELECT timestamp
-			FROM visits
-			WHERE url = ?
-			ORDER BY timestamp DESC
-			LIMIT ${TOTAL_HIT_RESULTS}
-		`).bind(url).all<Pick<VisitRecord, 'timestamp'>>();
-
-		let visitTimeAvgInSec = 0;
-
-		// oxlint-disable-next-line typescript/no-unnecessary-condition
-		if (recentHits.results && recentHits.results.length >= MIN_HIT_RESULTS) {
-			const timestamps = recentHits.results.map((result) => new Date(result.timestamp)).reverse();
-			const intervals: number[] = [];
-
-			for (let i = 1; i < timestamps.length; i++) {
-				const curTime = timestamps[i]?.getTime() ?? 0;
-				const prevTime = timestamps[i - 1]?.getTime() ?? 0;
-
-				intervals.push(curTime - prevTime);
-			}
-
-			const avgMs = intervals.reduce((first, last) => first + last, 0) / intervals.length;
-			// oxlint-disable-next-line no-magic-numbers
-			visitTimeAvgInSec = Math.round(avgMs / 1000);
-		}
-
-		const { total_visitors = 0, unique_visitors = 0 } = (await env.Database.prepare(/* sql */ `
+		const { total_visitors = 0, unique_visitors = 0, average_visit_time = 0 } = (await env.Database.prepare(/* sql */ `
 			SELECT
 				total_visitors,
-				unique_visitors
+				unique_visitors,
+				average_visit_time
 			FROM hit_counter
 			WHERE url = ?
-		`).bind(url).first<HitRecord>()) ?? {};
+		`).bind(url).first<Pick<HitRecord, 'total_visitors' | 'unique_visitors' | 'average_visit_time'>>()) ?? {};
 
 		return new Response(
 			JSON.stringify(
@@ -104,7 +100,7 @@ export async function getVisitorCount(request: Request) {
 					url,
 					totalVisitors: total_visitors,
 					uniqueVisitors: unique_visitors,
-					visitTimeAvgInSec
+					visitTimeAvgInSec: average_visit_time
 				} satisfies HitCountResponse
 			),
 			{
@@ -130,14 +126,14 @@ export async function incrementVisitorCount(request: Request) {
 	try {
 		const url = parseUrl(request);
 		const requestMetadata = parseRequestMetadata(request);
+		// TODO: change to hash with url
 		const visitorId = await generateVisitorId(requestMetadata);
 
 		const recentVisit = await env.Database.prepare(/* sql */ `
 			SELECT id, timestamp
 			FROM visits
 			WHERE
-				url = ?
-				AND visitor_id = ?
+				id = ?
 				AND timestamp > (datetime('now', '-30 minutes', 'utc'))
 			ORDER BY timestamp DESC
 			LIMIT 1
@@ -148,23 +144,15 @@ export async function incrementVisitorCount(request: Request) {
 			return new ErrorResponse(`Only one visit allowed every 30 minutes. Last visit: ${recentVisit.timestamp}`, STATUS_CONFLICT);
 		}
 
-		const existingVisitor = await env.Database.prepare(/* sql */ `
-			SELECT visitor_id
-			FROM visits
-			WHERE
-				url = ?
-				AND visitor_id = ?
-			LIMIT 1
-		`).bind(url, visitorId).first<{ visitor_id: string }>();
-
 		const results = await env.Database.batch([
 			env.Database.prepare(/* sql */ `
-				INSERT INTO visits
-					(url, visitor_id, country, user_agent)
-				VALUES
-					(?, ?, ?, ?)
-			`).bind(url, visitorId, requestMetadata.country, requestMetadata.userAgent),
+				INSERT INTO visits (id, timestamp)
+				VALUES (?, strftime('%Y-%m-%dT%H:%M:%SZ', 'now', 'utc'))
+				ON CONFLICT(id) DO UPDATE SET
+					timestamp = strftime('%Y-%m-%dT%H:%M:%SZ', 'now', 'utc')
+			`).bind(visitorId),
 
+			// TODO: add averaage count
 			env.Database.prepare(/* sql */ `
 				INSERT INTO hit_counter (url, total_visitors, unique_visitors)
 				VALUES (?, 1, 1)
@@ -172,7 +160,7 @@ export async function incrementVisitorCount(request: Request) {
 					total_visitors = total_visitors + 1,
 					unique_visitors = unique_visitors + ?,
 					updated_at = strftime('%Y-%m-%dT%H:%M:%SZ', 'now', 'utc')
-			`).bind(url, existingVisitor ? 1 : 0)
+			`).bind(url, recentVisit ? 0 : 1)
 		]);
 
 		console.log({ visitorId, status: 'new hit' });

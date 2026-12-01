@@ -3,6 +3,7 @@ import { getMessages, sendMessage } from './routes/guestbook.ts';
 import { getVisitorCount, incrementVisitorCount } from './routes/hit-counter.ts';
 import { simpleOptionsResponse } from './utils/index.ts';
 
+// TODO: use mad-c/router
 const router = new Router({
 	routes: {
 		'OPTIONS /api/counter/': simpleOptionsResponse,
