@@ -1,4 +1,4 @@
-// oxlint-disable typescript/only-throw-error no-console
+// oxlint-disable typescript/only-throw-error
 import { STATUS_CODES } from '@mad-c/router';
 import { env } from 'cloudflare:workers';
 import { type StatusResponse, DEFAULT_HEADERS, ErrorResponse, generateVisitorId, parseRequestMetadata } from '../utils/index.ts';
@@ -113,8 +113,7 @@ export async function incrementVisitorCount(request: Request) {
 			const isRecentVisit = Temporal.Instant.compare(recentTimestamp, tirtyMinutesAgo) > 0;
 
 			if (isRecentVisit) {
-				console.error({ visitorId, status: 'multiple hits' });
-				return new ErrorResponse(`Only one visit allowed every 30 minutes. Last visit: ${recentTimestamp}`, STATUS_CODES.CONFLICT);
+				throw new ErrorResponse(`Only one visit allowed every 30 minutes. Last visit: ${recentTimestamp}`, STATUS_CODES.CONFLICT);
 			}
 		}
 
@@ -136,14 +135,13 @@ export async function incrementVisitorCount(request: Request) {
 			`).bind(url, recentVisit ? 0 : 1)
 		]);
 
-		console.log({ visitorId, status: 'new hit' });
-
 		return new Response(
 			JSON.stringify(
 				{
-					// oxlint-disable-next-line typescript/no-unnecessary-condition
+					// oxlint-disable typescript/no-unnecessary-condition
 					success: results.every(({ success }) => success),
-					message: results.map(({ error }) => error).join(', ') || '+1'
+					message: results.map(({ error }) => error).filter((error) => error).join(', ') || '+1'
+					// oxlint-enable typescript/no-unnecessary-condition
 				} satisfies StatusResponse
 			),
 			{

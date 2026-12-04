@@ -1,4 +1,4 @@
-// oxlint-disable typescript/only-throw-error no-console
+// oxlint-disable typescript/only-throw-error
 import { STATUS_CODES } from '@mad-c/router';
 import { env } from 'cloudflare:workers';
 import { cleanHTMLString } from '../utils/html.ts';
@@ -161,7 +161,6 @@ export async function sendMessage(request: Request) {
 		`).bind(visitorId).first<Pick<MessageRecord, 'id' | 'timestamp'>>();
 
 		if (recentPost) {
-			console.error({ visitorId, status: 'multiple posts' });
 			throw new ErrorResponse(`Only one post allowed evey 24 hours. Last post: ${recentPost.timestamp}`, STATUS_CODES.CONFLICT);
 		}
 
@@ -184,8 +183,6 @@ export async function sendMessage(request: Request) {
 			requestMetadata.userAgent,
 			requestMetadata.ipAddress
 		).run();
-
-		console.log({ visitorId, status: 'new message' });
 
 		// oxlint-disable-next-line typescript/no-unnecessary-condition
 		return new Response(JSON.stringify({ success, message: error ?? '+1' } satisfies StatusResponse), {
