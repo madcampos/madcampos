@@ -76,6 +76,8 @@ export interface RequestMetadata {
 	accept: string;
 	acceptLanguage: string;
 	acceptEncoding: string;
+	isPrivacyEnabled: boolean;
+	isInEU: boolean;
 }
 
 function getUserIp(request: Request) {
@@ -113,6 +115,8 @@ export function parseRequestMetadata(request: Request) {
 	const accept = request.headers.get('Accept');
 	const acceptLanguage = request.headers.get('Accept-Language');
 	const acceptEncoding = request.headers.get('Accept-Encoding');
+	const isPrivacyEnabled = request.headers.get('Sec-GPC') === '1' || request.headers.get('DNT') === '1';
+	const isInEU = request.cf?.isEUCountry === '1';
 
 	if (!accept || !acceptEncoding || !acceptLanguage) {
 		throw new ErrorResponse('Non browser requests are not allowed.');
@@ -124,7 +128,9 @@ export function parseRequestMetadata(request: Request) {
 		ipAddress,
 		accept,
 		acceptEncoding,
-		acceptLanguage
+		acceptLanguage,
+		isPrivacyEnabled,
+		isInEU
 	} satisfies RequestMetadata;
 }
 

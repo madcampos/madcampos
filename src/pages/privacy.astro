@@ -36,8 +36,85 @@ import Webrings from '../components/Webrings/Webrings.astro';
 		</header>
 
 		<main data-pagefind-body id="main">
-			<p>This website (<a href="https://madcampos.dev">https://madcampos.dev</a>) does not perform web tracking of any kind.</p>
-			<p>That's it.</p>
+			<h2>Data Collection</h2>
+
+			<p>This is a breakdown of when and where data is collected on the website. The two places data may be collected are:</p>
+
+			<ul>
+				<li>The <a href="/guestbook/">Guestbook</a> page, where it is needed to save messages.</li>
+				<li>By the <em>"page visitor" counter</em> on the bottom of almost every page. Data collection may be opted out, more details below.</li>
+			</ul>
+
+			<p>When data is collected, the following is kept:</p>
+
+			<dl>
+				<dt>IP Address</dt>
+				<dd>
+					The IP address from wich the user is visiting the webpage.<br />
+					<strong>This is identifiable information.</strong>
+				</dd>
+
+				<dt>The <code>User-Agent</code> request header.</dt>
+				<dd>
+					This is sent by your browser to every website you visit. <br />
+					It identify which browser you are using (E.g.: Chrome, Safari, Firefox, etc.). <br />
+					On itself, it is not considered identifiable information because many people use the same browsers.
+				</dd>
+
+				<dt>The <code>Accept</code> request header.</dt>
+				<dd>
+					This is sent by your browser to every website you visit.<br />
+					It identify what kind of content your browser can understand (E.g.: text, images, videos, etc.).<br />
+					On itself, it is not considered identifiable information because many people use the same browsers, and they undertand similar things.
+				</dd>
+
+				<dt>The <code>Accept-Encoding</code> request header.</dt>
+				<dd>
+					This is sent by your browser to every website you visit.<br />
+					It identify the ways your browser understands content (E.g.: compressed as zip, uncompressed, etc.).<br />
+					On itself, it is not considered identifiable information because many people use the same browsers, and they understand similar things.
+				</dd>
+
+				<dt>The <code>Accept-Language</code> request header.</dt>
+				<dd>
+					This is sent by your browser to every website you visit.<br />
+					It identify what human languages browser can understand (E.g.: English, French, Portuguese, etc.).<br />
+					On itself, it is not considered identifiable information because many people speak the same languages.
+				</dd>
+
+				<dt>The <code>DNT</code> and <code>Sec-GPC</code> request headers.</dt>
+				<dd>
+					Those represent the "Do Not Track" and "Global Privacy Control" options respectively.<br />
+					If any those are enabled in your browser settings, it signals to the server that you do not want to be tracked, and that your data should not be shared or sold
+					with third parties.<br />
+					When either of those is sent, this opts you out from the <em>"page visitor" counter</em> counting your visit as <em>unique</em>.<br />
+					A simple "+1" is added to the count on every visit, but no other information is saved.
+				</dd>
+
+				<dt>The user's country</dt>
+				<dd>
+					The country from wich the user is visiting the webpage.<br />
+					On itself, it is not considered identifiable information because many people live in the same country.<br />
+					Users in countries in the European Union are opted out from the <em>"page visitor" counter</em> counting your visit as <em>unique</em>.<br />
+					A simple "+1" is added to the count on every visit, but no other information is saved.
+				</dd>
+			</dl>
+
+			<p>
+				All those pieces of data are put toghered and hashed.<br />
+				It scrambles it in such a way that a person visiting the site again, with everything the same as before, will still appear unique.<br />
+				But, the pieces of data cannot be read or extracted individually.
+			</p>
+
+			<p>For the <em>"page visitor" counter</em>, when counting your visit as unique, only the last time you visited each page is kept.</p>
+
+			<h2>Analytics and tracking</h2>
+
+			<p>This website <strong>does not</strong> use any data for analytics porpuses nor for traking users or their behaviour.</p>
+
+			<h2>Data sharing</h2>
+
+			<p><strong>No data is shared anywhere.</strong> All data collected is kept on the website.</p>
 		</main>
 
 		<footer>

@@ -100,6 +100,23 @@ const turnstileKey = import.meta.env.DEV ? '1x00000000000000000000AA' : '0x4AAAA
 					</input-wrapper>
 
 					<input-wrapper>
+						<input-wrapper>
+							<input
+								type="checkbox"
+								required
+								name="privacy_consent"
+								id="privacy-consent_checkbox"
+							/>
+							<label for="privacy-consent-checkbox"
+							>By checking this box you consent that potentially identifiable information such as your IP address will be saved on our database.</label>
+						</input-wrapper>
+
+						<input-hint>
+							<p>For more information on the data collected visit the <a href="/privacy">Privacy Page</a>.</p>
+						</input-hint>
+					</input-wrapper>
+
+					<input-wrapper>
 						<div
 							class="cf-turnstile"
 							data-sitekey={turnstileKey}
@@ -109,7 +126,6 @@ const turnstileKey = import.meta.env.DEV ? '1x00000000000000000000AA' : '0x4AAAA
 						>
 						</div>
 					</input-wrapper>
-
 					<footer>
 						<button type="submit">Submit</button>
 						<hr />

@@ -44,6 +44,8 @@
 			text-decoration-thickness: 0.11em;
 			text-decoration-skip-ink: auto;
 			text-underline-offset: 0.2em;
+
+			&:not(:first-child) { margin-block-start: var(--size-3); }
 		}
 
 		dd { margin-inline-start: var(--size-3); }

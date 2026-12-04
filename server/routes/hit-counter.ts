@@ -97,22 +97,25 @@ export async function incrementVisitorCount(request: Request) {
 		const requestMetadata = parseRequestMetadata(request);
 		const visitorId = await generateVisitorId(requestMetadata, url);
 
-		const recentVisit = await env.Database.prepare(/* sql */ `
-			SELECT id, timestamp
-			FROM visitors
-			WHERE
-				id = ?
-			ORDER BY timestamp DESC
-			LIMIT 1
-		`).bind(visitorId).first<Pick<VisitRecord, 'id' | 'timestamp'>>();
+		let recentVisit: Pick<VisitRecord, 'id' | 'timestamp'> | null = null;
+		if (!requestMetadata.isPrivacyEnabled && !requestMetadata.isInEU) {
+			recentVisit = await env.Database.prepare(/* sql */ `
+				SELECT id, timestamp
+				FROM visitors
+				WHERE
+					id = ?
+				ORDER BY timestamp DESC
+				LIMIT 1
+			`).bind(visitorId).first<Pick<VisitRecord, 'id' | 'timestamp'>>();
 
-		const recentTimestamp = Temporal.Instant.from(recentVisit?.timestamp ?? new Date().toISOString());
-		const tirtyMinutesAgo = Temporal.Now.instant().subtract({ minutes: 30 });
-		const isRecentVisit = Temporal.Instant.compare(recentTimestamp, tirtyMinutesAgo) > 0;
+			const recentTimestamp = Temporal.Instant.from(recentVisit?.timestamp ?? new Date().toISOString());
+			const tirtyMinutesAgo = Temporal.Now.instant().subtract({ minutes: 30 });
+			const isRecentVisit = Temporal.Instant.compare(recentTimestamp, tirtyMinutesAgo) > 0;
 
-		if (isRecentVisit) {
-			console.error({ visitorId, status: 'multiple hits' });
-			return new ErrorResponse(`Only one visit allowed every 30 minutes. Last visit: ${recentTimestamp}`, STATUS_CODES.CONFLICT);
+			if (isRecentVisit) {
+				console.error({ visitorId, status: 'multiple hits' });
+				return new ErrorResponse(`Only one visit allowed every 30 minutes. Last visit: ${recentTimestamp}`, STATUS_CODES.CONFLICT);
+			}
 		}
 
 		const results = await env.Database.batch([

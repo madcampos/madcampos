@@ -23,8 +23,6 @@ interface MessageRecord {
 	message: string;
 	visitor_id: string;
 	timestamp: string;
-	country: string;
-	user_agent: string;
 }
 
 function parsePaginationData(request: Request) {
