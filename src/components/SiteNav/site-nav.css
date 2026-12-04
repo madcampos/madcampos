@@ -19,6 +19,18 @@
 			padding: 0 var(--size-3);
 			inline-size: 100%;
 			list-style-type: none;
+
+			li a {
+				display: flex;
+				align-items: center;
+				gap: var(--size-1);
+
+				@media (max-width: 60rem) {
+					flex-direction: column;
+
+					svg { font-size: larger; }
+				}
+			}
 		}
 
 		button { margin: 0; }

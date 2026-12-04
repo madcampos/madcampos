@@ -4,6 +4,10 @@
 @import url('../../../components/ScrollToTop/scroll-to-top.css');
 
 @layer pages {
+	table-of-contents button { margin-inline: auto; }
+
+	rendered-content { margin-block: var(--size-5); }
+
 	#post-license {
 		margin-block-start: var(--size-3);
 		border-radius: var(--border-radius);

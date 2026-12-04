@@ -183,10 +183,10 @@ export class TableOfContents extends HTMLElement implements CustomElement {
 				popoveraction="open"
 				popovertarget="toc-dialog-${this.#id}"
 			>
-				<sr-only>Open ${this.tocTitle}</sr-only>
 				<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" data-icon>
 					<use href="#toc-icon-open" width="24" height="24" />
 				</svg>
+				<span>${this.tocTitle}</span>
 			</button>
 
 			<dialog

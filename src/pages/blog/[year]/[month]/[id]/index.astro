@@ -74,7 +74,7 @@ const formatter = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeStyl
 			<a href="#main">Skip to post content</a>
 		</skip-to-content>
 
-		<SiteNav includeToc />
+		<SiteNav />
 		<CssNakedDay />
 
 		<post-header>
@@ -160,6 +160,8 @@ const formatter = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeStyl
 					</dl>
 				</details>
 			)}
+
+			<table-of-contents></table-of-contents>
 
 			<rendered-content itemprop="articleBody" class="e-content">
 				<Content />

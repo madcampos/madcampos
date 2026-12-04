@@ -138,6 +138,7 @@
 		margin: var(--size-2);
 		color: var(--button-color);
 		cursor: pointer;
+		gap: var(--size-1);
 
 		&:focus-visible {
 			border-color: var(--button-focus-border-color);
@@ -174,8 +175,8 @@
 		&:has(svg[data-icon]) { padding: var(--size-2); }
 
 		svg[data-icon] {
-			inline-size: 100%;
-			block-size: 100%;
+			inline-size: 1em;
+			block-size: 1em;
 			pointer-events: none;
 		}
 	}
