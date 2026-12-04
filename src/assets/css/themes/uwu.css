@@ -88,7 +88,7 @@
 		--surface-4: transparent;
 
 		/* Link colors */
-		--link-color: color-mix(in oklch, var(--theme-0), black 80%);
+		--link-color: color-mix(in oklch, var(--theme-0), black 50%);
 		--link-visited-color: var(--accent-0);
 		--link-hover-color: var(--accent-11);
 		--link-active-color: var(--theme-1);

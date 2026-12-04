@@ -1,57 +1,134 @@
 ---
 import { Icon } from 'astro-icon/components';
 import './site-nav.css';
+import Logo from '../Logo/Logo.astro';
 
 interface Props {
-	includeToc?: boolean;
+	logoForHome?: boolean;
 }
 
 const id = Math.trunc(Math.random() * 1000000).toString(16);
+
+const { logoForHome } = Astro.props;
 ---
 <site-nav>
-	<nav aria-labelledby={`site-nav-label-${id}`}>
-		<sr-only id={`site-nav-label-${id}`}>Main Links</sr-only>
+	<nav>
 		<ul>
-			<li>
-				<a href="/">
-					<Icon name="mingcute:home-3-line" aria-hidden="true" />
-					Home
-				</a>
+			{logoForHome ? (
+				<li>
+					<Logo
+						micro
+						shortSubtitle=""
+						subtitle=""
+						title="Home"
+						url="/"
+					/>
+				</li>
+			) : (
+				 <li data-hide-on-mobile>
+					 <a href="/">
+						 <Icon name="mingcute:home-3-line" aria-hidden="true" />
+						 <span>Home</span>
+					 </a>
+				 </li>
+			 )}
+
+			<li hidden>
+				<button type="button" popovertarget={`mobile-site-nav-${id}`} popovertargetaction="show">
+					<sr-only>Open Navigation</sr-only>
+					<Icon name="mingcute:menu-line" aria-hidden="true" />
+				</button>
+				<dialog popover id={`mobile-site-nav-${id}`}>
+					<header>
+						<h2>Site Navigation</h2>
+						<button type="button" popovertarget={`mobile-site-nav-${id}`} popovertargetaction="hide">
+							<sr-only>Close Navigation</sr-only>
+							<Icon name="mingcute:close-line" aria-hidden="true" />
+						</button>
+					</header>
+					<dialog-content>
+						<ul>
+							<li>
+								<a href="/">
+									<Icon name="mingcute:home-3-line" aria-hidden="true" />
+									<span>Home</span>
+								</a>
+							</li>
+							<li>
+								<a href="/blog/">
+									<Icon name="mingcute:edit-4-line" aria-hidden="true" />
+									<span>Blog</span>
+								</a>
+							</li>
+							<li>
+								<a href="/projects/">
+									<Icon name="mingcute:flask-line" aria-hidden="true" />
+									<span>Projects</span>
+								</a>
+							</li>
+							<li>
+								<a href="/talks/">
+									<Icon name="mingcute:drawing-board-line" aria-hidden="true" />
+									<span>Talks</span>
+								</a>
+							</li>
+							<li>
+								<a href="/accessibility/">
+									<Icon name="mingcute:disabled-2-line" aria-hidden="true" />
+									<span>Accessibility</span>
+								</a>
+							</li>
+							<li>
+								<a href="/sitemap/">
+									<Icon name="mingcute:sitemap-line" aria-hidden="true" />
+									<span>Sitemap</span>
+								</a>
+							</li>
+							<li>
+								<a href="/search/">
+									<Icon name="mingcute:search-3-line" aria-hidden="true" />
+									<span>Search</span>
+								</a>
+							</li>
+						</ul>
+					</dialog-content>
+				</dialog>
 			</li>
-			<li>
+
+			<li data-hide-on-mobile>
 				<a href="/blog/">
 					<Icon name="mingcute:edit-4-line" aria-hidden="true" />
-					Blog
+					<span>Blog</span>
 				</a>
 			</li>
-			<li>
+			<li data-hide-on-mobile>
 				<a href="/projects/">
 					<Icon name="mingcute:flask-line" aria-hidden="true" />
-					Projects
+					<span>Projects</span>
 				</a>
 			</li>
-			<li>
+			<li data-hide-on-mobile>
 				<a href="/talks/">
 					<Icon name="mingcute:drawing-board-line" aria-hidden="true" />
-					Talks
+					<span>Talks</span>
 				</a>
 			</li>
-			<li>
+			<li data-hide-on-mobile>
 				<a href="/accessibility/">
 					<Icon name="mingcute:disabled-2-line" aria-hidden="true" />
-					Accessibility
+					<span>Accessibility</span>
 				</a>
 			</li>
-			<li>
+			<li data-hide-on-mobile>
 				<a href="/sitemap/">
 					<Icon name="mingcute:sitemap-line" aria-hidden="true" />
-					Sitemap
+					<span>Sitemap</span>
 				</a>
 			</li>
-			<li>
+			<li data-hide-on-mobile>
 				<a href="/search/">
 					<Icon name="mingcute:search-3-line" aria-hidden="true" />
-					Search
+					<span>Search</span>
 				</a>
 			</li>
 			<li>

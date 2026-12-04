@@ -1,6 +1,8 @@
 @layer components {
-	site-nav nav {
-		display: flex;
+	site-nav {
+		position: sticky;
+		top: 0;
+		z-index: calc(infinity);
 		margin-inline: auto;
 		border-block-end: var(--border-style) var(--surface-4) var(--border-size);
 		border-end-start-radius: var(--border-radius);
@@ -9,30 +11,79 @@
 		inline-size: 100%;
 		max-inline-size: var(--size-content-4);
 
-		ul {
+		nav {
 			display: flex;
-			flex-wrap: wrap;
-			justify-content: center;
-			align-items: center;
-			gap: var(--size-3);
-			margin: var(--size-3) auto;
-			padding: 0 var(--size-3);
 			inline-size: 100%;
-			list-style-type: none;
 
-			li a {
+			ul {
 				display: flex;
+				flex-wrap: wrap;
+				justify-content: center;
 				align-items: center;
-				gap: var(--size-1);
+				gap: var(--size-3);
+				margin: var(--size-3) auto;
+				padding: 0 var(--size-3);
+				inline-size: 100%;
+				list-style-type: none;
 
-				@media (max-width: 60rem) {
-					flex-direction: column;
+				li {
+					a {
+						display: flex;
+						align-items: center;
+						gap: var(--size-1);
+					}
 
-					svg { font-size: larger; }
+					button { margin: 0; }
+
+					m-logo[micro] {
+						inline-size: 2.5rem;
+						block-size: 2.5em;
+
+						svg {
+							overflow: visible;
+
+							svg[data-size='micro'] {
+								transform: scale(1.5);
+								transform-origin: center;
+							}
+						}
+					}
+
+					@media (max-width: 55rem) {
+						a svg { font-size: larger; }
+
+						&[data-hide-on-mobile] a {
+							flex-direction: column;
+
+							span {
+								border: 0;
+								clip: rect(0, 0, 0, 0);
+								position: absolute;
+								opacity: 0.00001;
+								z-index: -1;
+								margin: 0;
+								padding: 0;
+								inline-size: 1px;
+								block-size: 1px;
+								overflow: hidden;
+								pointer-events: none;
+								user-select: none;
+							}
+						}
+					}
+
+					@media (max-width: 30rem) {
+						&[data-hide-on-mobile] { display: none; }
+						&[hidden] { display: block; }
+					}
 				}
 			}
-		}
 
-		button { margin: 0; }
+			dialog ul {
+				flex-direction: column;
+				font-size: larger;
+				align-items: start;
+			}
+		}
 	}
 }
