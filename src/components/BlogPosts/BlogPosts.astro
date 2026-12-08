@@ -90,6 +90,26 @@ const formatter = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeStyl
 						>{formatter.format(post.data.createdAt)}</time>
 					</small>
 
+					{post.readingTime && (
+						<div slot="subtitle">
+							<small>
+								<time itemprop="timeRequired" class="dt-duration" datetime={`PT${post.readingTime}M`}>
+									{post.readingTime} minute read
+								</time>
+
+								{post.wordCount && (
+									<span aria-hidden="true">&bull;</span>
+									<span>{post.wordCount} words</span>
+								)}
+
+								{post.readabilityScores && (
+									<span aria-hidden="true">&bull;</span>
+									<span>{Math.trunc(Math.max(post.readabilityScores.fleschKincaid, post.readabilityScores.smog))}/100 readability score</span>
+								)}
+							</small>
+						</div>
+					)}
+
 					<Fragment set:html={markdown.inline(post.data.summary)} />
 
 					<a slot="links" href={`/blog/${post.url}`}>

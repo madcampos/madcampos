@@ -52,7 +52,8 @@ const {
 	},
 	readingTime,
 	wordCount,
-	relatedPosts
+	relatedPosts,
+	readabilityScores
 } = Astro.props;
 const { Content } = await render();
 const formatter = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeStyle: 'long', timeZone: 'UTC' });
@@ -128,7 +129,16 @@ const formatter = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeStyl
 							<time itemprop="timeRequired" class="dt-duration" datetime={`PT${readingTime}M`}>
 								{readingTime} minute read
 							</time>
-							{wordCount && <span> &mdash; {wordCount} words</span>}
+
+							{wordCount && (
+								<span aria-hidden="true">&bull;</span>
+								<span>{wordCount} words</span>
+							)}
+
+							{readabilityScores && (
+								<span aria-hidden="true">&bull;</span>
+								<span>{Math.trunc(Math.max(readabilityScores.fleschKincaid, readabilityScores.smog))}/100 readability score</span>
+							)}
 						</span>
 					)}
 				</post-metadata>

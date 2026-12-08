@@ -1,6 +1,7 @@
 import type { MarkdownInstance } from 'astro';
 import { getImage } from 'astro:assets';
 import { type CollectionEntry, getCollection, render } from 'astro:content';
+import { getReadabilityScores } from './readability.ts';
 
 export type PostSorting = 'ascending' | 'descending';
 
@@ -26,19 +27,11 @@ export interface Post extends Omit<CollectionEntry<'blog'>, 'id' | 'relatedPosts
 	readingTime: number;
 	wordCount: number;
 	letterCount: number;
+	readabilityScores: {
+		smog: number,
+		fleschKincaid: number
+	};
 }
-
-// TODO: implement post "ease of reading" algorithms
-// TODO: implement hyphenation from references: https://github.com/guslatho/syllabificator/tree/main/algorithms
-
-/**
- * Refs:
- * - https://en.wikipedia.org/wiki/Fry_readability_formula
- * - https://en.wikipedia.org/wiki/Dale%E2%80%93Chall_readability_formula
- * - https://en.wikipedia.org/wiki/SMOG
- * - https://en.wikipedia.org/wiki/Gunning_fog_index
- * - https://en.wikipedia.org/wiki/Flesch%E2%80%93Kincaid_readability_tests
- */
 
 function sortPostsByDate(first: Post, second: Post, sorting: PostSorting) {
 	const firstDate = new Date(first.data.createdAt);
@@ -146,7 +139,8 @@ async function formatPostMetadata(post: CollectionEntry<'blog'>) {
 		relatedPosts: await getRelatedPosts(post),
 		readingTime: calculateReadingTime(post.body ?? ''),
 		wordCount: countWords(post.body ?? ''),
-		letterCount: countLetters(post.body ?? '')
+		letterCount: countLetters(post.body ?? ''),
+		readabilityScores: getReadabilityScores(post.body ?? '')
 	};
 }
 
