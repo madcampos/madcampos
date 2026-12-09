@@ -1,3 +1,8 @@
+import { PageMetricsObserver } from '../../components/PageStats/stats-observer.ts';
+
+// INFO: init observers early to get the most of them.
+PageMetricsObserver.initObservers();
+
 // INFO: Make sure the browser blocks IAB
 import '../../components/IabEscape/iab-escape.ts';
 

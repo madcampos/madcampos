@@ -1,0 +1,19 @@
+@layer components {
+	page-stats {
+		dialog {
+			position-anchor: auto;
+			position-area: block-end span-all;
+			position-try-fallbacks: flip-inline;
+			margin: var(--size-2);
+			inline-size: fit-content;
+			block-size: fit-content;
+			font-size: var(--font-size-0);
+
+			&::backdrop { display: none; }
+
+			h2 { font-size: var(--font-size-1); }
+
+			dl div { display: flex; }
+		}
+	}
+}

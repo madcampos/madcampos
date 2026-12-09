@@ -7,6 +7,12 @@
 
 @layer pages {
 	section > h3:first-child { color: var(--accent-color); }
+
+	body > table-of-contents {
+		margin-inline: auto;
+		margin-block: var(--size-4);
+	}
+
 	form figure output {
 		inline-size: 100%;
 		block-size: 100%;
