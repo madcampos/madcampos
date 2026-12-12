@@ -161,6 +161,12 @@
 					"title": "The Dunning-Kruger effect in accessibility",
 					"description": "A reflection on why the gap in knowledge is so insidious in accessibility practice.",
 					"type": "article"
+				},
+				{
+					"url": "https://www.dennisdeacon.com/accessibility/why-orange-is-an-accessibility-trap-and-what-to-do-instead/",
+					"title": "Why Orange Is an Accessibility Trap (and What to Do Instead)",
+					"description": "As cool as it is, orange is a hard colour to work with, this article explains why.",
+					"type": "article"
 				}
 			]
 		},
@@ -581,6 +587,13 @@
 					"title": "Ship cleaner packages (without the `./dist` or `./src` folder) by publishing a subfolder to NPM",
 					"description": "Guide to publishing a package from a subfolder instead of from the root folder of a project.",
 					"type": "tutorial"
+				},
+				{
+					"url": "https://www.quirksmode.org/js/events_order.html",
+					"title": "Event order",
+					"description": "Adds context and explains the differences between event bubbling and capturing.",
+					"note": "It is an older reference, but still very much valid to understand this browser quirk.",
+					"type": "reference"
 				}
 			]
 		},
