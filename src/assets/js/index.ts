@@ -1,8 +1,3 @@
-import { PageMetricsObserver } from '../../components/PageStats/stats-observer.ts';
-
-// INFO: init observers early to get the most of them.
-PageMetricsObserver.initObservers();
-
 // INFO: Make sure the browser blocks IAB
 import '../../components/IabEscape/iab-escape.ts';
 
@@ -23,7 +18,8 @@ document.addEventListener('DOMContentLoaded', async () => {
 	await Promise.allSettled([
 		import('../../components/OldStyleButtons/old-style-buttons.ts'),
 		import('../../components/SiteSettings/site-settings.ts'),
-		import('../../components/Counter/counter.ts')
+		import('../../components/Counter/counter.ts'),
+		import('../../components/PageStats/page-stats.ts')
 	]);
 });
 

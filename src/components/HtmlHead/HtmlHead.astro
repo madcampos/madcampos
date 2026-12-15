@@ -17,6 +17,8 @@ import systemInverseThemeCss from '../../assets/css/themes/system-inverse.css?ur
 import uwuThemeCss from '../../assets/css/themes/uwu.css?url';
 import y2kThemeCss from '../../assets/css/themes/y2k.css?url';
 
+import statsObserver from '../../components/PageStats/stats-observer.js?url';
+
 interface Props {
 	title: string;
 	description: string;
@@ -76,6 +78,7 @@ const optimizedImage = await getImage({
 	<link rel="stylesheet" type="text/css" href={baseStyles} />
 
 	<!-- Main JS -->
+	<script src={statsObserver} is:inline></script>
 	{!isResumeUrl && <script src="../../assets/js/index.ts"></script>}
 
 	<!-- URLs -->
