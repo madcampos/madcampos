@@ -154,7 +154,9 @@ So, we can do some things like in this example:
 </svg>
 ```
 
-And here is it on CodePen: https://codepen.io/madcampos/pen/GgRpwQW
+And here is it on CodePen:
+
+<codepen-embed title="SVG - use" href="https://codepen.io/madcampos/pen/GgRpwQW"></codepen-embed>
 
 Now, that happens to be exactly the case! The different logo sizes are based on one another, many of the elements repeat themselves! It is a win! Hurray!
 
