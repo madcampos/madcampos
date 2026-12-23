@@ -1,6 +1,7 @@
 ---
 import '../assets/pages/stats/stats.css';
 
+import { markdown } from '@astropub/md';
 import CssNakedDay from '../components/CssNakedDay/CssNakedDay.astro';
 import DecoratedLine from '../components/DecoratedLine/DecoratedLine.astro';
 import HtmlHead from '../components/HtmlHead/HtmlHead.astro';
@@ -56,23 +57,31 @@ const formatter = new Intl.DateTimeFormat('en-US', { day: 'numeric', month: 'sho
 						<time id="site-date" datetime="2023-01-05T01:12:21.000Z">January 4, 2023</time>
 					</dd>
 				</div>
+
 				<div>
 					<dt>Last released version</dt>
 					<dd>
-						<a href={`/changelog#${slugify(changelogs[0]?.id ?? '')}`}>{changelogs[0]?.title ?? ''}</a>
+						<a href={`/changelog#${slugify(changelogs[0]?.id ?? '')}`}>
+							<Fragment set:html={changelogs[0]?.title ?? ''} />
+						</a>
 					</dd>
 				</div>
+
 				<div>
 					<dt>Latest blog post</dt>
 					<dd>
 						<a href={`/blog/${posts[0]?.url}`}>
-							<span>{posts[0]?.data.title}</span>
+							<span>
+								<Fragment set:html={markdown.inline(posts[0]?.data.title ?? '')} />
+							</span>
 						</a>
+						<br />
 						<span>
 							(<time datetime={posts[0]?.data.createdAt.toISOString() ?? ''}>{formatter.format(posts[0]?.data.createdAt)}</time>)
 						</span>
 					</dd>
 				</div>
+
 				<div>
 					<dt>Number of posts</dt>
 					<dd>
@@ -81,12 +90,14 @@ const formatter = new Intl.DateTimeFormat('en-US', { day: 'numeric', month: 'sho
 						</a>
 					</dd>
 				</div>
+
 				<div>
 					<dt>Total word count</dt>
 					<dd>
 						<var>~{posts.reduce((acc, { wordCount }) => acc + wordCount, 0)}</var>
 					</dd>
 				</div>
+
 				<div>
 					<dt>Number of tags</dt>
 					<dd>
@@ -95,12 +106,52 @@ const formatter = new Intl.DateTimeFormat('en-US', { day: 'numeric', month: 'sho
 						</a>
 					</dd>
 				</div>
+
 				<div>
 					<dt>Total bookmarks</dt>
 					<dd>
 						<a href="/bookmarks/">
 							<var>{bookmarks.reduce((acc, { links }) => acc + links.length, 0)}</var>
 						</a>
+					</dd>
+				</div>
+
+				<div id="total-visits" hidden>
+					<dt>Total visits</dt>
+					<dd>
+						<var id="total-visits-count">&mdash;</var>
+					</dd>
+				</div>
+
+				<div id="total-unique-visits" hidden>
+					<dt>Total unique visits</dt>
+					<dd>
+						<var id="total-unique-visits-count">&mdash;</var>
+					</dd>
+				</div>
+
+				<div id="average-visits" hidden>
+					<dt>Average visits per page</dt>
+					<dd>
+						<var id="average-visits-count">&mdash;</var>
+					</dd>
+				</div>
+
+				<div id="most-visited-page" hidden>
+					<dt>Most visited page</dt>
+					<dd>
+						<a href="" id="most-visited-page-url">&mdash;</a>
+						<br />
+						<var id="most-visited-page-count">(&mdash;)</var>
+					</dd>
+				</div>
+
+				<div id="least-visited-page" hidden>
+					<dt>Least visited page</dt>
+					<dd>
+						<a href="" id="least-visited-page-url">&mdash;</a>
+						<br />
+						<var id="least-visited-page-count">(&mdash;)</var>
 					</dd>
 				</div>
 			</dl>
