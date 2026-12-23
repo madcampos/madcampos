@@ -111,6 +111,7 @@
 		--progress-border: solid var(--border-size) var(--camo-8);
 		--progress-hover-bg: black;
 		--progress-hover-fg: var(--theme-color);
+		--progress-indeterminate-border-style: solid;
 		--progress-hover-border-color: var(--theme-color);
 
 		/* Meter styles */

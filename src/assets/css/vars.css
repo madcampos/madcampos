@@ -176,6 +176,7 @@
 		--progress-hover-bg: var(--surface-1);
 		--progress-hover-fg: var(--accent-color);
 		--progress-hover-border-color: var(--accent-color);
+		--progress-indeterminate-border-style: dotted;
 		--progress-indeterminate-fg: linear-gradient(
 			to right,
 			transparent 0,

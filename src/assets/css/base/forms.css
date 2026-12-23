@@ -574,7 +574,7 @@
 				animation-timing-function: steps(6, jump-none);
 				animation-iteration-count: infinite;
 				animation-direction: alternate;
-				border-style: dotted;
+				border-style: var(--progress-indeterminate-border-style);
 			}
 
 			&::-moz-progress-bar { width: 0; }

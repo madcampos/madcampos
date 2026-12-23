@@ -175,7 +175,7 @@
 		/* Progress styles */
 		--progress-bg: var(--secondary-10);
 		--progress-fg: var(--accent-5);
-		--progress-border: var(--accent-10);
+		--progress-border: var(--border-size) solid var(--accent-10);
 		--progress-hover-bg: var(--secondary-0);
 		--progress-hover-fg: var(--accent-12);
 		--progress-hover-border-color: var(--accent-12);

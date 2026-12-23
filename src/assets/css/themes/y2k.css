@@ -112,6 +112,7 @@
 		--progress-hover-bg: lightgray;
 		--progress-hover-fg: midnightblue;
 		--progress-hover-border-color: lightgray;
+		--progress-indeterminate-border-style: inset;
 		--progress-indeterminate-fg: linear-gradient(
 			to right,
 			transparent 0,

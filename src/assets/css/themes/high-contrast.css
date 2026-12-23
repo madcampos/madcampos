@@ -113,6 +113,7 @@
 		--progress-hover-bg: var(--surface-1);
 		--progress-hover-fg: var(--accent-color);
 		--progress-hover-border-color: var(--accent-color);
+		--progress-indeterminate-border-style: solid;
 
 		/* Meter styles */
 		--meter-background: var(--surface-2);
