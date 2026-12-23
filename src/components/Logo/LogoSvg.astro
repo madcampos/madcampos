@@ -402,6 +402,31 @@ switch (size) {
 	)}
 	<!-- #endregion -->
 
+	<!-- #region Christmas Definition -->
+	{(['all', 'christmas'].includes(theme)) && (
+		<defs>
+			<linearGradient id="candy-cane" x1="0" x2="100%" y1="0" y2="100%">
+				<stop offset="0%" stop-color="red" />
+				<stop offset="12.5%" stop-color="red" />
+				<stop offset="12.5%" stop-color="white" />
+				<stop offset="25%" stop-color="white" />
+				<stop offset="25%" stop-color="red" />
+				<stop offset="37.5%" stop-color="red" />
+				<stop offset="37.5%" stop-color="white" />
+				<stop offset="50%" stop-color="white" />
+				<stop offset="50%" stop-color="red" />
+				<stop offset="62.5%" stop-color="red" />
+				<stop offset="62.5%" stop-color="white" />
+				<stop offset="75%" stop-color="white" />
+				<stop offset="75%" stop-color="red" />
+				<stop offset="87.5%" stop-color="red" />
+				<stop offset="87.5%" stop-color="white" />
+				<stop offset="100%" stop-color="white" />
+			</linearGradient>
+		</defs>
+	)}
+	<!-- #endregion -->
+
 	<!-- Logos -->
 
 	<!-- #region System Logo -->
@@ -1086,6 +1111,168 @@ switch (size) {
 				<use href={`#logo-halloween-ghost-${logoLabelId}`} transform="translate(-420 500) rotate(-45)" transform-origin="center" style="transform-box: fill-box" />
 				<use href={`#logo-halloween-ghost-${logoLabelId}`} transform="translate(2170 210) rotate(-20)" transform-origin="center" style="transform-box: fill-box" />
 			</g>
+		</svg>
+	)}
+	<!-- #endregion -->
+
+	<!-- #region Christmas Logo -->
+	{(['all', 'christmas'].includes(theme) && ['all', 'micro'].includes(size)) && (
+		<svg viewBox="0 0 1100 900" data-theme="christmas" data-size="micro" visibility={theme === 'christmas' && size === 'micro' ? null : 'hidden'}>
+			<use href={`#logo-christmas-micro-parts-${logoLabelId}`} class="pixelated-logo" />
+
+			<g
+				class="logo-extras"
+				fill={styles?.extras?.fill}
+				stroke={styles?.extras?.stroke}
+				stroke-width={styles?.extras?.strokeWidth}
+				style={styles?.extras?.styles}
+			>
+				<use href={`#logo-bracket-${logoLabelId}`} />
+				<use href={`#logo-m-${logoLabelId}`} />
+				<use href={`#logo-bracket-${logoLabelId}`} transform="scale(-1, 1)" transform-origin="center" />
+			</g>
+
+			<g
+				class="logo-part"
+				id={`logo-christmas-micro-parts-${logoLabelId}`}
+				fill={styles?.part?.fill}
+				stroke={styles?.part?.stroke}
+				stroke-width={styles?.part?.strokeWidth}
+				style={styles?.part?.styles}
+			>
+				<use href={`#logo-bracket-${logoLabelId}`} />
+				<use href={`#logo-m-${logoLabelId}`} />
+				<use href={`#logo-bracket-${logoLabelId}`} transform="scale(-1, 1)" transform-origin="center" />
+			</g>
+
+			<use
+				class="logo-text"
+				href={`#logo-text-micro-${logoLabelId}`}
+				font-size="8rem"
+				fill={styles?.text?.fill}
+				stroke={styles?.text?.stroke}
+				stroke-width={styles?.text?.strokeWidth}
+				font-family={styles?.text?.font}
+				font-weight={styles?.text?.fontWeight}
+				style={styles?.text?.styles}
+			/>
+
+			<use href={`#logo-christmas-micro-parts-${logoLabelId}`} class="overlay-logo" />
+			<use href={`#logo-christmas-micro-parts-${logoLabelId}`} class="noise-logo" />
+		</svg>
+	)}
+
+	{(['all', 'christmas'].includes(theme) && ['all', 'mini'].includes(size)) && (
+		<svg viewBox="0 0 2000 900" data-theme="christmas" data-size="mini" visibility={theme === 'christmas' && size === 'mini' ? null : 'hidden'}>
+			<use href={`#logo-christmas-mini-parts-${logoLabelId}`} class="pixelated-logo" />
+
+			<g
+				class="logo-extras"
+				fill={styles?.extras?.fill}
+				stroke={styles?.extras?.stroke}
+				stroke-width={styles?.extras?.strokeWidth}
+				style={styles?.extras?.styles}
+			>
+				<use href={`#logo-bracket-${logoLabelId}`} />
+				<use href={`#logo-m-${logoLabelId}`} />
+				<use href={`#logo-a-${logoLabelId}`} />
+				<use href={`#logo-d-${logoLabelId}`} />
+				<use href={`#logo-c-${logoLabelId}`} />
+				<use href={`#logo-bracket-${logoLabelId}`} transform="scale(-1, 1)" transform-origin="center" />
+			</g>
+
+			<g
+				class="logo-part"
+				id={`logo-christmas-mini-parts-${logoLabelId}`}
+				fill={styles?.part?.fill}
+				stroke={styles?.part?.stroke}
+				stroke-width={styles?.part?.strokeWidth}
+				style={styles?.part?.styles}
+			>
+				<use href={`#logo-bracket-${logoLabelId}`} />
+				<use href={`#logo-m-${logoLabelId}`} />
+				<use href={`#logo-a-${logoLabelId}`} />
+				<use href={`#logo-d-${logoLabelId}`} />
+				<use href={`#logo-c-${logoLabelId}`} />
+				<use href={`#logo-bracket-${logoLabelId}`} transform="scale(-1, 1)" transform-origin="center" />
+			</g>
+
+			<use
+				class="logo-text"
+				href={`#logo-text-mini-${logoLabelId}`}
+				font-size="8rem"
+				fill={styles?.text?.fill}
+				stroke={styles?.text?.stroke}
+				stroke-width={styles?.text?.strokeWidth}
+				font-family={styles?.text?.font}
+				font-weight={styles?.text?.fontWeight}
+				style={styles?.text?.styles}
+			/>
+
+			<use href={`#logo-christmas-mini-parts-${logoLabelId}`} class="overlay-logo" />
+			<use href={`#logo-christmas-mini-parts-${logoLabelId}`} class="noise-logo" />
+		</svg>
+	)}
+
+	{(['all', 'christmas'].includes(theme) && ['all', 'full'].includes(size)) && (
+		<svg viewBox="0 0 3500 900" data-theme="christmas" data-size="full" visibility={theme === 'christmas' && size === 'full' ? null : 'hidden'}>
+			<use href={`#logo-christmas-full-parts-${logoLabelId}`} class="pixelated-logo" />
+
+			<g
+				class="logo-extras"
+				fill={styles?.extras?.fill}
+				stroke={styles?.extras?.stroke}
+				stroke-width={styles?.extras?.strokeWidth}
+				style={styles?.extras?.styles}
+			>
+				<use href={`#logo-bracket-${logoLabelId}`} />
+				<use href={`#logo-m-${logoLabelId}`} x="20" />
+				<use href={`#logo-a-${logoLabelId}`} />
+				<use href={`#logo-d-${logoLabelId}`} />
+				<use href={`#logo-c-${logoLabelId}`} />
+				<use href={`#logo-a-${logoLabelId}`} x="830" />
+				<use href={`#logo-m-${logoLabelId}`} x="1540" />
+				<use href={`#logo-p-${logoLabelId}`} />
+				<use href={`#logo-o-${logoLabelId}`} />
+				<use href={`#logo-s-${logoLabelId}`} />
+				<use href={`#logo-bracket-${logoLabelId}`} transform="scale(-1, 1)" transform-origin="center" />
+			</g>
+
+			<g
+				class="logo-part"
+				id={`logo-christmas-full-parts-${logoLabelId}`}
+				fill={styles?.part?.fill}
+				stroke={styles?.part?.stroke}
+				stroke-width={styles?.part?.strokeWidth}
+				style={styles?.part?.styles}
+			>
+				<use href={`#logo-bracket-${logoLabelId}`} />
+				<use href={`#logo-m-${logoLabelId}`} x="20" />
+				<use href={`#logo-a-${logoLabelId}`} />
+				<use href={`#logo-d-${logoLabelId}`} />
+				<use href={`#logo-c-${logoLabelId}`} />
+				<use href={`#logo-a-${logoLabelId}`} x="830" />
+				<use href={`#logo-m-${logoLabelId}`} x="1540" />
+				<use href={`#logo-p-${logoLabelId}`} />
+				<use href={`#logo-o-${logoLabelId}`} />
+				<use href={`#logo-s-${logoLabelId}`} />
+				<use href={`#logo-bracket-${logoLabelId}`} transform="scale(-1, 1)" transform-origin="center" />
+			</g>
+
+			<use
+				class="logo-text"
+				href={`#logo-text-full-${logoLabelId}`}
+				font-size="8rem"
+				fill={styles?.text?.fill}
+				stroke={styles?.text?.stroke}
+				stroke-width={styles?.text?.strokeWidth}
+				font-family={styles?.text?.font}
+				font-weight={styles?.text?.fontWeight}
+				style={styles?.text?.styles}
+			/>
+
+			<use href={`#logo-christmas-full-parts-${logoLabelId}`} class="overlay-logo" />
+			<use href={`#logo-christmas-full-parts-${logoLabelId}`} class="noise-logo" />
 		</svg>
 	)}
 	<!-- #endregion -->

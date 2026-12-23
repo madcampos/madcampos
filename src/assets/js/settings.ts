@@ -113,11 +113,12 @@ export const themes: SiteTheme[] = [
 		description: 'A Halloween theme.',
 		userPreference: { colorScheme: 'dark' }
 	},
-	// {
-	// 	id: 'christmas',
-	// 	name: 'Christmas',
-	// 	description: 'A Christmas theme.'
-	// // },
+	{
+		id: 'christmas',
+		name: 'Christmas',
+		description: 'A Christmas theme.',
+		userPreference: { colorScheme: 'light' }
+	},
 	// {
 	// 	id: 'cork-board',
 	// 	name: 'Cork Board',

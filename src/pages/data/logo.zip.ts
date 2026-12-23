@@ -4,7 +4,8 @@ import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 
 import LogoSvg from '../../components/Logo/LogoSvg.astro';
 
-type LogoThemes = 'hacker' | 'halloween' | 'system' | 'uwu' | 'y2k';
+// TODO: add themed logos?
+type LogoThemes = 'hacker' | 'halloween' | 'system' | 'uwu' | 'y2k' | 'christmas';
 export type AllLogoThemes = 'all' | LogoThemes;
 type LogoSizes = 'full' | 'micro' | 'mini';
 export type AllLogoSizes = 'all' | LogoSizes;
@@ -53,6 +54,10 @@ const sytles: Record<LogoThemes, LogoStyle> = {
 		part: { fill: 'orange' },
 		extras: { fill: '#282828' },
 		text: { fill: 'goldenrod', font: "'Comic Sans MS', 'Segoe Print', 'Bradley Hand', Chilanka, TSCu_Comic, casual, cursive" }
+	},
+	christmas: {
+		part: { fill: 'url(#candy-cane)', stroke: '#ffe3e3', strokeWidth: '1rem' },
+		text: { fill: '#37b24d', stroke: '#133d1b', strokeWidth: '1rem', font: "'Comic Sans MS', 'Segoe Print', 'Bradley Hand', Chilanka, TSCu_Comic, casual, cursive" }
 	}
 };
 

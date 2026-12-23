@@ -1,0 +1,381 @@
+@layer theme {
+	[data-theme='christmas'] {
+		/* Border */
+		--border-size: var(--border-size-3);
+		--border-style: double;
+		--link-underline: wavy;
+		--border-radius: var(--radius-2);
+		--focus-outline: var(--gray-0) dotted var(--border-size);
+
+		/* Theme colors */
+		--theme-0: var(--red-0);
+		--theme-1: var(--red-1);
+		--theme-2: var(--red-2);
+		--theme-3: var(--red-3);
+		--theme-4: var(--red-4);
+		--theme-5: var(--red-5);
+		--theme-6: var(--red-6);
+		--theme-7: var(--red-7);
+		--theme-8: var(--red-8);
+		--theme-9: var(--red-9);
+		--theme-10: var(--red-10);
+		--theme-11: var(--red-11);
+		--theme-12: var(--red-12);
+
+		--accent-0: var(--camo-0);
+		--accent-1: var(--camo-1);
+		--accent-2: var(--camo-2);
+		--accent-3: var(--camo-3);
+		--accent-4: var(--camo-4);
+		--accent-5: var(--camo-5);
+		--accent-6: var(--camo-6);
+		--accent-7: var(--lime-7);
+		--accent-8: var(--lime-8);
+		--accent-9: var(--lime-9);
+		--accent-10: var(--lime-10);
+		--accent-11: var(--lime-11);
+		--accent-12: var(--lime-12);
+
+		--theme-color: var(--gray-0);
+		--secondary-color: var(--yellow-9);
+		--accent-color: var(--accent-4);
+		--complementary-color: var(--yellow-7);
+
+		/* Base colors */
+		--text-1: var(--gray-3);
+		--text-2: var(--lime-2);
+		--surface-1: var(--lime-12);
+		--surface-2: var(--red-12);
+		--surface-3: var(--camo-10);
+		--surface-4: var(--red-10);
+
+		/* Link colors */
+		--link-color: var(--yellow-5);
+		--link-visited-color: var(--yellow-3);
+		--link-hover-color: var(--yellow-2);
+		--link-active-color: var(--yellow-7);
+
+		/* Code colors */
+		--diff-add-color: var(--green-3);
+		--diff-add-bg: color-mix(in srgb, var(--green-11), transparent 20%);
+		--diff-remove-color: var(--red-3);
+		--diff-remove-bg: color-mix(in srgb, var(--red-11), transparent 20%);
+		--highlight-color: var(--gray-4);
+		--highlight-default-bg: color-mix(in srgb, var(--gray-10), transparent);
+		--highlight-error-color: var(--red-3);
+		--highlight-error-bg: color-mix(in srgb, var(--red-11), transparent);
+		--highlight-warning-color: var(--yellow-4);
+		--highlight-warning-bg: color-mix(in srgb, var(--yellow-11), transparent);
+		--highlight-mark-bg: var(--yellow-5);
+		--highlight-mark-color: color-mix(in srgb, var(--gray-12), transparent);
+
+		/* Table styles */
+		--table-header-bg: var(--red-12);
+		--table-header-color: var(--yellow-1);
+		--table-header-border: var(--border-size) var(--border-style) var(--yellow-6);
+
+		--table-rows-odd: var(--accent-11);
+		--table-rows-even: var(--accent-9);
+		--table-rows-hover: var(--theme-10);
+
+		--table-footer-bg: var(--green-11);
+		--table-footer-color: var(--yellow-2);
+		--table-footer-border: var(--border-size) var(--border-style) var(--yellow-6);
+
+		/* Input styles */
+		--input-bg: var(--surface-1);
+		--input-color: var(--text-1);
+		--input-border: var(--border-size-2) ridge var(--yellow-6);
+		--input-thumb-color: var(--theme-color);
+
+		--input-placeholder-color: var(--text-2);
+
+		--input-valid-bg: var(--green-11);
+		--input-valid-color: var(--green-2);
+		--input-invalid-bg: var(--red-11);
+		--input-invalid-color: var(--red-2);
+		--input-hover-bg: var(--surface-2);
+		--input-hover-color: var(--yellow-2);
+		--input-hover-border-color: var(--yellow-5);
+		--input-focus-bg: var(--surface-2);
+		--input-focus-color: var(--text-1);
+		--input-disabled-bg: var(--camo-12);
+		--input-disabled-color: var(--camo-7);
+		--input-readonly-bg: var(--camo-10);
+		--input-readonly-color: var(--camo-5);
+
+		--select-option-bg: var(--surface-1);
+		--select-option-color: var(--text-1);
+		--select-option-selected-bg: var(--green-11);
+		--select-option-selected-color: var(--yellow-2);
+
+		--fieldset-border: var(--border-size) var(--border-style) var(--yellow-6);
+
+		/* Button styles */
+		--button-bg: var(--surface-2);
+		--button-color: var(--yellow-5);
+		--button-border: var(--border-size) var(--border-style) var(--yellow-6);
+		--button-hover-bg: var(--red-10);
+		--button-hover-color: var(--yellow-2);
+		--button-hover-border-color: var(--yellow-4);
+		--button-focus-bg: var(--green-10);
+		--button-focus-color: var(--yellow-1);
+		--button-focus-border-color: var(--yellow-5);
+		--button-active-bg: var(--red-8);
+		--button-active-color: var(--yellow-1);
+		--button-active-border-color: var(--yellow-3);
+		--button-disabled-bg: var(--camo-9);
+		--button-disabled-color: var(--camo-2);
+		--button-disabled-border-color: var(--camo-12);
+		--button-primary-bg: var(--red-8);
+		--button-primary-color: var(--yellow-1);
+		--button-primary-border-color: var(--yellow-5);
+		--button-secondary-bg: var(--green-10);
+		--button-secondary-color: var(--yellow-2);
+		--button-secondary-border-color: var(--yellow-6);
+
+		/* Progress styles */
+		--progress-bg: var(--yellow-6);
+		--progress-fg: var(--yellow-12);
+		--progress-border: var(--border-size-2) ridge var(--yellow-6);
+		--progress-hover-bg: var(--yellow-10);
+		--progress-hover-fg: var(--yellow-6);
+		--progress-hover-border-color: var(--yellow-4);
+		--progress-indeterminate-border-style: ridge;
+		--progress-indeterminate-fg: linear-gradient(
+			to right,
+			transparent 0,
+			var(--yellow-12) 0,
+			var(--yellow-12) var(--size-3),
+			transparent var(--size-3)
+		);
+		--progress-indeterminate-size: var(--size-3);
+		--progress-indeterminate-static-fg: linear-gradient(
+			to right,
+			transparent 0,
+			var(--yellow-12) 0,
+			var(--yellow-12) var(--size-3),
+			transparent var(--size-3),
+			transparent calc(var(--size-3) * 2),
+			var(--yellow-12) calc(var(--size-3) * 2),
+			var(--yellow-12) calc(var(--size-3) * 3),
+			transparent calc(var(--size-3) * 3),
+			transparent calc(var(--size-3) * 4),
+			var(--yellow-12) calc(var(--size-3) * 4),
+			var(--yellow-12) calc(var(--size-3) * 5),
+			transparent calc(var(--size-3) * 5)
+		);
+		--progress-indeterminate-static-size: calc(var(--size-3) * 5);
+
+		/* Meter styles */
+		--meter-background: var(--yellow-6);
+		--meter-optimal-color: var(--yellow-12);
+		--meter-suboptimal-color: var(--yellow-10);
+		--meter-subsuboptimal-color: var(--yellow-8);
+		--meter-size-adjust: calc(var(--border-size-2) * 2);
+		--meter-border: var(--border-size-2) ridge var(--yellow-6);
+
+		/* Note styles */
+		--note-success-bg: var(--green-11);
+		--note-success-color: var(--green-2);
+		--note-error-bg: var(--red-11);
+		--note-error-color: var(--red-2);
+		--note-warning-bg: var(--yellow-11);
+		--note-warning-color: var(--yellow-2);
+		--note-alert-bg: var(--lime-11);
+		--note-alert-color: var(--yellow-2);
+		--note-info-bg: var(--camo-11);
+		--note-info-color: var(--yellow-2);
+		--note-debug-bg: var(--gray-10);
+		--note-debug-color: var(--gray-2);
+
+		/* Baseline colors */
+		--baseline-high-color: var(--green-8);
+		--baseline-high-bg: color-mix(in srgb, var(--green-10), transparent 70%);
+		--baseline-low-color: var(--yellow-3);
+		--baseline-low-bg: color-mix(in srgb, var(--yellow-8), transparent 70%);
+		--baseline-limited-color: var(--yellow-9);
+		--baseline-limited-bg: color-mix(in srgb, var(--gray-10), transparent 80%);
+		--baseline-no-data-color: var(--gray-4);
+		--baseline-no-data-bg: color-mix(in srgb, var(--gray-10), transparent 70%);
+		--baseline-deprecated-color: var(--gray-4);
+		--baseline-deprecated-bg: color-mix(in srgb, var(--gray-9), transparent 60%);
+		--baseline-to-be-removed-color: var(--red-6);
+		--baseline-to-be-removed-bg: color-mix(in srgb, var(--red-8), transparent 70%);
+
+		/* Tag list colors */
+		--tag-bg: var(--green-11);
+		--tag-color: var(--yellow-3);
+		--tag-hover-bg: var(--red-10);
+		--tag-hover-color: var(--yellow-2);
+		--tag-focus-bg: var(--green-10);
+		--tag-focus-color: var(--yellow-1);
+
+		/* Logo styles */
+		--logo-part-color: url(#candy-cane);
+		--logo-part-stroke: var(--red-1);
+		--logo-part-stroke-width: 1rem;
+		--logo-extras-color: transparent;
+		--logo-extras-stroke: transparent;
+		--logo-extras-stroke-width: 0;
+		--logo-text-color: var(--green-7);
+		--logo-text-stroke: var(--green-12);
+		--logo-text-stroke-width: 1rem;
+		--logo-font: 'Comic Sans MS', 'Segoe Print', 'Bradley Hand', Chilanka, TSCu_Comic, casual, cursive;
+		--logo-font-weight: 700;
+
+		--logo-pixel-color: var(--yellow-5);
+		--logo-overlay-color: var(--green-7);
+		--logo-noise-color: var(--red-7);
+
+		--logo-part-hover-color: var(--red-2);
+		--logo-part-hover-stroke: url(#candy-cane);
+		--logo-extras-hover-color: transparent;
+		--logo-extras-hover-stroke: transparent;
+		--logo-text-hover-color: var(--lime-3);
+		--logo-text-hover-stroke: var(--lime-10);
+
+		--logo-part-focus-color: url(#candy-cane);
+		--logo-part-focus-stroke: var(--camo-6);
+		--logo-extras-focus-color: transparent;
+		--logo-extras-focus-stroke: transparent;
+		--logo-text-focus-color: var(--lime-10);
+		--logo-text-focus-stroke: var(--lime-3);
+
+		--logo-part-active-color: var(--red-10);
+		--logo-part-active-stroke: var(--red-0);
+		--logo-extras-active-color: transparent;
+		--logo-extras-active-stroke: transparent;
+		--logo-text-active-color: var(--red-2);
+		--logo-text-active-stroke: var(--red-7);
+
+		/* TODO: add custom avatar */
+		/* Avatar styles */
+		--avatar-overlay: radial-gradient(circle at bottom, var(--theme-7), var(--theme-9));
+		--avatary-overlay-opacity: 0.8;
+		--avatary-overlay-hover-opacity: 0.4;
+		--avatary-overlay-blend-mode: soft-light;
+
+		/* Old Buttons Overrides */
+		--old-button-border: var(--border-size) var(--border-style) var(--yellow-7);
+		--old-button-border-visibility: hidden;
+		--old-button-tint: var(--yellow-10);
+		--old-button-blend-mode: overlay;
+		--old-button-border-radius: var(--radius-3);
+
+		/* Card */
+		--card-image-radius: var(--radius-4);
+		--card-image-shape: scoop;
+
+		/* Wheel of fortune */
+		--wheel-stroke: var(--yellow-6);
+		--wheel-fill: var(--green-10);
+
+		--wheel-spinner-fill: var(--red-7);
+		--wheel-spinner-fill-shadow: var(--yellow-7);
+
+		--wheel-segment-stroke: var(--yellow-6);
+
+		--list-highlight-bg: var(--yellow-5);
+		--list-highlight-color: var(--gray-12);
+		--wheel-highlight-filter: brightness(1.2);
+
+		--wheel-segment-1-bg: var(--red-0);
+		--wheel-segment-1-color: var(--gray-12);
+		--wheel-segment-2-bg: var(--red-1);
+		--wheel-segment-2-color: var(--gray-12);
+		--wheel-segment-3-bg: var(--red-2);
+		--wheel-segment-3-color: var(--gray-12);
+		--wheel-segment-4-bg: var(--red-3);
+		--wheel-segment-4-color: var(--gray-12);
+		--wheel-segment-5-bg: var(--red-4);
+		--wheel-segment-5-color: var(--gray-12);
+		--wheel-segment-6-bg: var(--red-5);
+		--wheel-segment-6-color: var(--gray-12);
+		--wheel-segment-7-bg: var(--red-6);
+		--wheel-segment-7-color: var(--gray-12);
+		--wheel-segment-8-bg: var(--red-7);
+		--wheel-segment-8-color: var(--gray-1);
+		--wheel-segment-9-bg: var(--red-8);
+		--wheel-segment-9-color: var(--gray-1);
+		--wheel-segment-10-bg: var(--red-9);
+		--wheel-segment-10-color: var(--gray-1);
+		--wheel-segment-11-bg: var(--red-10);
+		--wheel-segment-11-color: var(--gray-1);
+		--wheel-segment-12-bg: var(--red-11);
+		--wheel-segment-12-color: var(--gray-1);
+
+		/* Fonts */
+		--headers-font-family: 'Comic Sans MS', 'Segoe Print', 'Bradley Hand', Chilanka, TSCu_Comic, casual, cursive;
+		--code-font-family: 'Courier New', monospace;
+		--text-font-family: Superclarendon, 'Bookman Old Style', 'URW Bookman', 'URW Bookman L', 'Georgia Pro', Georgia, serif;
+
+		/* Icons */
+		--details-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M15.707 11.293a1 1 0 0 1 0 1.414l-5.657 5.657a1 1 0 1 1-1.414-1.414l4.95-4.95l-4.95-4.95a1 1 0 0 1 1.414-1.414z'/%3E%3C/svg%3E");
+		--select-icon: none;
+
+		/* Global settings */
+		accent-color: var(--theme-color);
+		color-scheme: dark;
+	}
+
+	[data-theme='christmas'] decorated-line,
+	decorated-line[data-theme='christmas'] {
+		[data-theme] { display: none; }
+		[data-theme='christmas'] { display: block; }
+
+		hr { border-block-start: dotted var(--accent-10) var(--border-size); }
+	}
+
+	/* TODO: add custom logo */
+	[data-theme='christmas'] m-logo,
+	m-logo[data-theme='christmas'] {
+		[data-theme] { visibility: hidden; }
+
+		[data-theme='christmas'] {
+			&:where([data-size='full']) { visibility: visible; }
+
+			@container logo (max-width: 25rem) { visibility: hidden; }
+			&:where([data-size='mini']) { @container logo (max-width: 25rem) { visibility: visible; } }
+
+			@container logo (max-width: 15rem) { visibility: hidden; }
+			&:where([data-size='micro']) { @container logo (max-width: 15rem) { visibility: visible; } }
+		}
+
+		&[full] {
+			:is([data-size='micro'], [data-size='mini']) { visibility: hidden; }
+			:where([data-theme='christmas'][data-size='full']) { visibility: visible; }
+		}
+
+		&[mini] {
+			:is([data-size='micro'], [data-size='full']) { visibility: hidden; }
+			:where([data-theme='christmas'][data-size='mini']) { visibility: visible; }
+		}
+
+		&[micro] {
+			:is([data-size='mini'], [data-size='full']) { visibility: hidden; }
+			:where([data-theme='christmas'][data-size='micro']) { visibility: visible; }
+		}
+	}
+
+	/* TODO: add themed images */
+	:is([data-theme='christmas'] themed-image, themed-image[data-theme='christmas']) {
+		:has(img[data-theme-image='christmas']) img {
+			display: none;
+
+			&[data-theme-image='christmas'] { display: block; }
+		}
+	}
+
+	:is([data-theme='christmas'] code-wrapper, code-wrapper[data-theme='christmas']) pre {
+		--code-bg: var(--shiki-contrast-bg, var(--surface-1));
+		--code-color: var(--shiki-contrast, var(--text-1));
+
+		span {
+			--code-color: var(--shiki-contrast, var(--text-1));
+			--code-font-style: var(--shiki-contrast-font-style, normal);
+			--code-font-weight: var(--shiki-contrast-font-weight, normal);
+			--code-text-decoration: var(--shiki-contrast-text-decoration, none);
+		}
+	}
+}
