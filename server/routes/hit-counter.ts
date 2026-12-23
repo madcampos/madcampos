@@ -20,8 +20,20 @@ interface CountResult {
 	uniqueVisitors: number;
 }
 
+interface AverageVisitRecord {
+	average_visitors: number;
+}
+
 interface HitCountResponse extends CountResult {
 	url: string;
+}
+
+interface PageVisitStatsResponse {
+	mostVisitedPage: HitCountResponse | null;
+	leastVisitedPage: HitCountResponse | null;
+	averageVisitors: number;
+	totalVisitors: number;
+	uniqueVisitors: number;
 }
 
 function parseUrl(request: Request) {
@@ -85,6 +97,69 @@ export async function getVisitorCount(request: Request) {
 			return err;
 		}
 
+		console.error(err);
+
+		return new ErrorResponse('Failed to process request.');
+	}
+}
+
+export async function getVisitorStats() {
+	try {
+		const [
+			{ results: [mostVisited] } = { results: [{ url: '', total_visitors: 0, unique_visitors: 0 }] },
+			{ results: [leastVisited] } = { results: [{ url: '', total_visitors: 0, unique_visitors: 0 }] },
+			{ results: [{ average_visitors: averageVisitors, total_visitors: totalVisitors, unique_visitors: uniqueVisitors }] } = {
+				results: [{ average_visitors: 0, total_visitors: 0, unique_visitors: 0 }]
+			}
+		] = await env.Database.batch<Pick<HitRecord, 'url' | 'total_visitors' | 'unique_visitors'> & AverageVisitRecord>([
+			env.Database.prepare(/* sql */ `
+				SELECT url, total_visitors, unique_visitors
+				FROM hit_counter
+				ORDER BY total_visitors DESC, url ASC
+				LIMIT 1
+			`),
+			env.Database.prepare(/* sql */ `
+				SELECT url, total_visitors, unique_visitors
+				FROM hit_counter
+				ORDER BY total_visitors ASC, url ASC
+				LIMIT 1
+			`),
+			env.Database.prepare(/* sql */ `
+				SELECT
+					AVG(total_visitors) AS average_visitors,
+					SUM(total_visitors) AS total_visitors,
+					SUM(unique_visitors) AS unique_visitors
+				FROM hit_counter
+			`)
+		]);
+
+		const data: PageVisitStatsResponse = {
+			mostVisitedPage: {
+				url: mostVisited.url,
+				totalVisitors: mostVisited.total_visitors,
+				uniqueVisitors: mostVisited.unique_visitors
+			},
+			leastVisitedPage: {
+				url: leastVisited.url,
+				totalVisitors: leastVisited.total_visitors,
+				uniqueVisitors: leastVisited.unique_visitors
+			},
+			averageVisitors,
+			totalVisitors,
+			uniqueVisitors
+		};
+
+		return new Response(
+			JSON.stringify(data),
+			{
+				status: STATUS_CODES.OKAY,
+				headers: {
+					...DEFAULT_HEADERS,
+					'Content-Type': 'application/json'
+				}
+			}
+		);
+	} catch (err) {
 		console.error(err);
 
 		return new ErrorResponse('Failed to process request.');

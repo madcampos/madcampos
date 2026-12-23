@@ -1,11 +1,13 @@
 import { Router } from '@mad-c/router';
 import { getMessages, sendMessage } from './routes/guestbook.ts';
-import { getVisitorCount, incrementVisitorCount } from './routes/hit-counter.ts';
+import { getVisitorCount, getVisitorStats, incrementVisitorCount } from './routes/hit-counter.ts';
 import { simpleOptionsResponse } from './utils/index.ts';
 
 const router = new Router({
 	routes: [
 		{ method: 'OPTIONS', route: '/api/counter/', handler: simpleOptionsResponse },
+		{ method: 'OPTIONS', route: '/api/counter/stats/', handler: simpleOptionsResponse },
+		{ method: 'GET', route: '/api/counter/stats/', handler: getVisitorStats },
 		{ method: 'GET', route: '/api/counter/', handler: getVisitorCount },
 		{ method: 'PUT', route: '/api/counter/', handler: incrementVisitorCount },
 
