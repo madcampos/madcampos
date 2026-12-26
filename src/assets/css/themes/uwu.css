@@ -347,7 +347,7 @@
 		}
 	}
 
-	:is([data-theme='uwu'] site-nav, site-nav[data-theme='uwu']) nav {
+	:is([data-theme='uwu'] site-nav, site-nav[data-theme='uwu']) {
 		--edge-size: 3rem;
 
 		background: url('/src/assets/css/themes/uwu/border.svg'), linear-gradient(to top, lightpink, lightpink);
@@ -356,6 +356,8 @@
 		background-repeat: repeat no-repeat;
 		padding-block-end: var(--edge-size);
 		max-inline-size: 100%;
+
+		nav { background: transparent; }
 
 		ul { list-style: none; }
 	}
