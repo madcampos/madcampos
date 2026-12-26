@@ -155,15 +155,7 @@ const formatter = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeStyl
 						Demo
 					</h2>
 
-					<iframe
-						src={demo}
-						loading="lazy"
-						referrerpolicy="no-referrer"
-						sandbox="allow-forms allow-scripts allow-same-origin"
-						title={`Demo for ${title}`}
-					>
-						A local running demo of the project.
-					</iframe>
+					<a href={demo} target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Demo for {title}</a>
 				</Fragment>
 			)}
 
