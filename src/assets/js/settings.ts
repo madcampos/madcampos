@@ -47,7 +47,6 @@ export const themes: SiteTheme[] = [
 		dual: ['light', 'dark'],
 		userPreference: {}
 	},
-	// TODO: add seasonal theme
 	{
 		id: 'system-inverse',
 		name: 'System Reverse',
