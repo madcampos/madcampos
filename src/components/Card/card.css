@@ -5,6 +5,8 @@
 		container-type: inline-size;
 
 		article {
+			--image-size: var(--size-header-2);
+
 			display: grid;
 			grid-template-rows: auto 1fr auto auto;
 			grid-template-columns: var(--image-size) 1fr;
