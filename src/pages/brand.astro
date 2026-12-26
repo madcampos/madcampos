@@ -110,7 +110,7 @@ import Webrings from '../components/Webrings/Webrings.astro';
 				<dd>An style applied to the logo to add a glitch animation to it. This is the style used on the error pages.</dd>
 
 				<dt>Themes</dt>
-				<dd>All themes include a customized logo in all sizes.</dd>
+				<dd>Some themes include a customized logo, all theme include all sizes.</dd>
 			</dl>
 
 			<h3>Logo Gallery</h3>
@@ -122,7 +122,7 @@ import Webrings from '../components/Webrings/Webrings.astro';
 			</m-note>
 
 			<details open>
-				<summary>Default Logo</summary>
+				<summary>"System" Logo</summary>
 
 				<article class="logo-container" data-theme="system">
 					<Logo
@@ -166,6 +166,94 @@ import Webrings from '../components/Webrings/Webrings.astro';
 			</details>
 
 			<details>
+				<summary>Light Logo</summary>
+
+				<article class="logo-container" data-theme="light">
+					<Logo
+						title="Branding"
+						subtitle="Branding"
+						shortSubtitle="Brand"
+						url={Astro.url.pathname}
+						setSvgSize
+						full
+						theme="light"
+					/>
+					<Logo
+						title="Branding"
+						subtitle="Branding"
+						shortSubtitle="Brand"
+						url={Astro.url.pathname}
+						setSvgSize
+						mini
+						theme="light"
+					/>
+					<Logo
+						title="Branding"
+						subtitle="Branding"
+						shortSubtitle="Brand"
+						url={Astro.url.pathname}
+						setSvgSize
+						micro
+						theme="light"
+					/>
+					<Logo
+						title="Branding"
+						subtitle="Branding"
+						shortSubtitle="Brand"
+						url={Astro.url.pathname}
+						setSvgSize
+						micro
+						glitch
+						theme="light"
+					/>
+				</article>
+			</details>
+
+			<details>
+				<summary>Dark Logo</summary>
+
+				<article class="logo-container" data-theme="dark">
+					<Logo
+						title="Branding"
+						subtitle="Branding"
+						shortSubtitle="Brand"
+						url={Astro.url.pathname}
+						setSvgSize
+						full
+						theme="dark"
+					/>
+					<Logo
+						title="Branding"
+						subtitle="Branding"
+						shortSubtitle="Brand"
+						url={Astro.url.pathname}
+						setSvgSize
+						mini
+						theme="dark"
+					/>
+					<Logo
+						title="Branding"
+						subtitle="Branding"
+						shortSubtitle="Brand"
+						url={Astro.url.pathname}
+						setSvgSize
+						micro
+						theme="dark"
+					/>
+					<Logo
+						title="Branding"
+						subtitle="Branding"
+						shortSubtitle="Brand"
+						url={Astro.url.pathname}
+						setSvgSize
+						micro
+						glitch
+						theme="dark"
+					/>
+				</article>
+			</details>
+
+			<details>
 				<summary>High Contrast Logo</summary>
 
 				<article class="logo-container" data-theme="high-contrast">
@@ -176,7 +264,7 @@ import Webrings from '../components/Webrings/Webrings.astro';
 						url={Astro.url.pathname}
 						setSvgSize
 						full
-						theme="system"
+						theme="high-contrast"
 					/>
 					<Logo
 						title="Branding"
@@ -185,7 +273,7 @@ import Webrings from '../components/Webrings/Webrings.astro';
 						url={Astro.url.pathname}
 						setSvgSize
 						mini
-						theme="system"
+						theme="high-contrast"
 					/>
 					<Logo
 						title="Branding"
@@ -194,7 +282,7 @@ import Webrings from '../components/Webrings/Webrings.astro';
 						url={Astro.url.pathname}
 						setSvgSize
 						micro
-						theme="system"
+						theme="high-contrast"
 					/>
 					<Logo
 						title="Branding"
@@ -204,7 +292,7 @@ import Webrings from '../components/Webrings/Webrings.astro';
 						setSvgSize
 						micro
 						glitch
-						theme="system"
+						theme="high-contrast"
 					/>
 				</article>
 			</details>
@@ -220,7 +308,7 @@ import Webrings from '../components/Webrings/Webrings.astro';
 						url={Astro.url.pathname}
 						setSvgSize
 						full
-						theme="system"
+						theme="low-contrast"
 					/>
 					<Logo
 						title="Branding"
@@ -229,7 +317,7 @@ import Webrings from '../components/Webrings/Webrings.astro';
 						url={Astro.url.pathname}
 						setSvgSize
 						mini
-						theme="system"
+						theme="low-contrast"
 					/>
 					<Logo
 						title="Branding"
@@ -238,7 +326,7 @@ import Webrings from '../components/Webrings/Webrings.astro';
 						url={Astro.url.pathname}
 						setSvgSize
 						micro
-						theme="system"
+						theme="low-contrast"
 					/>
 					<Logo
 						title="Branding"
@@ -248,7 +336,7 @@ import Webrings from '../components/Webrings/Webrings.astro';
 						setSvgSize
 						micro
 						glitch
-						theme="system"
+						theme="low-contrast"
 					/>
 				</article>
 			</details>
@@ -386,6 +474,50 @@ import Webrings from '../components/Webrings/Webrings.astro';
 			</details>
 
 			<details>
+				<summary>Negative Logo</summary>
+
+				<article class="logo-container" data-theme="negative">
+					<Logo
+						title="Branding"
+						subtitle="Branding"
+						shortSubtitle="Brand"
+						url={Astro.url.pathname}
+						setSvgSize
+						full
+						theme="negative"
+					/>
+					<Logo
+						title="Branding"
+						subtitle="Branding"
+						shortSubtitle="Brand"
+						url={Astro.url.pathname}
+						setSvgSize
+						mini
+						theme="negative"
+					/>
+					<Logo
+						title="Branding"
+						subtitle="Branding"
+						shortSubtitle="Brand"
+						url={Astro.url.pathname}
+						setSvgSize
+						micro
+						theme="negative"
+					/>
+					<Logo
+						title="Branding"
+						subtitle="Branding"
+						shortSubtitle="Brand"
+						url={Astro.url.pathname}
+						setSvgSize
+						micro
+						glitch
+						theme="negative"
+					/>
+				</article>
+			</details>
+
+			<details>
 				<summary>Halloween Logo</summary>
 
 				<article class="logo-container" data-theme="halloween">
@@ -429,7 +561,49 @@ import Webrings from '../components/Webrings/Webrings.astro';
 				</article>
 			</details>
 
-			<!-- TODO: add other logos -->
+			<details>
+				<summary>Christmas Logo</summary>
+
+				<article class="logo-container" data-theme="christmas">
+					<Logo
+						title="Branding"
+						subtitle="Branding"
+						shortSubtitle="Brand"
+						url={Astro.url.pathname}
+						setSvgSize
+						full
+						theme="christmas"
+					/>
+					<Logo
+						title="Branding"
+						subtitle="Branding"
+						shortSubtitle="Brand"
+						url={Astro.url.pathname}
+						setSvgSize
+						mini
+						theme="christmas"
+					/>
+					<Logo
+						title="Branding"
+						subtitle="Branding"
+						shortSubtitle="Brand"
+						url={Astro.url.pathname}
+						setSvgSize
+						micro
+						theme="christmas"
+					/>
+					<Logo
+						title="Branding"
+						subtitle="Branding"
+						shortSubtitle="Brand"
+						url={Astro.url.pathname}
+						setSvgSize
+						micro
+						glitch
+						theme="christmas"
+					/>
+				</article>
+			</details>
 		</main>
 
 		<footer>

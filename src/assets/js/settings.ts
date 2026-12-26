@@ -2,21 +2,21 @@
 
 export type EnabledDisabledSetting = 'disabled' | 'enabled';
 export type ThemeSetting =
+	| 'accessible-random'
+	| 'christmas'
+	| 'cork-board'
 	| 'dark'
 	| 'hacker'
+	| 'halloween'
 	| 'high-contrast'
 	| 'light'
 	| 'low-contrast'
+	| 'negative'
+	| 'random'
+	| 'system-inverse'
 	| 'system'
 	| 'uwu'
-	| 'y2k'
-	| 'cork-board'
-	| 'negative'
-	| 'system-inverse'
-	| 'random'
-	| 'accessible-random'
-	| 'halloween'
-	| 'christmas';
+	| 'y2k';
 export type FontSetting = 'browser' | 'comic-sans' | 'default' | 'legibility';
 export type FontSizeSetting = 'large' | 'medium' | 'small' | 'x-large' | 'x-small';
 export type LineHeightSetting = 'medium' | 'tight' | 'wide' | 'wider';
