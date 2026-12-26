@@ -6,6 +6,7 @@
 		align-items: stretch;
 		background: var(--surface-1);
 		color: var(--text-1);
+		block-size: fit-content;
 	}
 
 	:where(body > header) {
