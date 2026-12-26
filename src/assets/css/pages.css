@@ -21,6 +21,8 @@
 		max-inline-size: var(--size-content-4);
 		margin-inline: auto;
 		padding-inline: clamp(var(--size-3), 6vw, var(--size-10));
+		isolation: isolate;
+		z-index: 0;
 	}
 
 	:where(body > footer) {

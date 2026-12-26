@@ -2,7 +2,7 @@
 	site-nav {
 		position: sticky;
 		top: 0;
-		z-index: calc(infinity);
+		z-index: calc(2048);
 		margin-inline: auto;
 		border-block-end: var(--border-style) var(--surface-4) var(--border-size);
 		border-end-start-radius: var(--border-radius);

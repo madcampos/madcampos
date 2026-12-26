@@ -26,6 +26,8 @@
 				block-size: var(--swatch-size);
 				background-color: var(--swatch-color, black);
 				text-align: center;
+
+				@media (forced-colors: active) { forced-color-adjust: none; }
 			}
 
 			data {
