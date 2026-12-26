@@ -327,9 +327,8 @@
 
 		body {
 			cursor: url('./christmas/arrow.svg') 2 2, auto;
-			/* TODO: finish image cleanup */
-			/* background-image: url('./christmas/bg.svg'); */
-			background-size: 30rem;
+			background-image: url('./christmas/bg.svg');
+			background-size: 25rem;
 			background-repeat: repeat;
 			background-color: var(--surface-1);
 		}
