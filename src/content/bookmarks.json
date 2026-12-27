@@ -696,6 +696,19 @@
 					"title": "I wish tech companies knew more about me",
 					"description": "Observation on how ads work and the nonsensical idea that showing you ads for something you just bought somehow makes perfect sense.",
 					"type": "article"
+				},
+				{
+					"url": "https://ivylocalization.com/articles/why-devs-shouldnt-concatenate-translated-strings",
+					"title": "Why Devs Shouldn't Concatenate Translated Strings",
+					"description": "Quick tip on translated strings.",
+					"type": "article"
+				},
+				{
+					"url": "https://ductus.sorenblank.com/",
+					"title": "Ductus",
+					"description": "Create your own font by drawing on the page.",
+					"note": "Unfortunately it only supports the basic latin block and not any other unicode characters.",
+					"type": "website"
 				}
 			]
 		},
@@ -1007,6 +1020,12 @@
 					"url": "https://stackoverflow.blog/2026/11/05/don-t-build-the-reusable-component-yet",
 					"title": "Don’t Build the Reusable Component Yet",
 					"description": "Trying to DRY the code too early is actually a bad practice.",
+					"type": "article"
+				},
+				{
+					"url": "https://infrequently.org/2026/12/contemporary-web-architecture-guidance/",
+					"title": "Contemporary Web Architecture Guidance",
+					"description": "The name says it all: guidance to organize projects.",
 					"type": "article"
 				}
 			]
