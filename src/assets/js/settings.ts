@@ -2,6 +2,7 @@
 
 export type EnabledDisabledSetting = 'disabled' | 'enabled';
 export type ThemeSetting =
+	| 'ai-slop'
 	| 'accessible-random'
 	| 'christmas'
 	| 'cork-board'
@@ -118,6 +119,12 @@ export const themes: SiteTheme[] = [
 		name: 'Christmas',
 		description: 'A Christmas theme.',
 		userPreference: { colorScheme: 'light' }
+	},
+	{
+		id: 'ai-slop',
+		name: 'AI Slop',
+		description: 'Not just a theme — a load-bearing piece of design.',
+		userPreference: { colorScheme: 'dark' }
 	},
 	// {
 	// 	id: 'cork-board',

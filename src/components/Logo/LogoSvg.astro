@@ -140,7 +140,7 @@ switch (size) {
 	<!-- Logo shapes -->
 
 	<!-- #region "Default" Definition -->
-	{['all', 'system', 'light', 'dark', 'high-contrast', 'low-contrast', 'negative', 'y2k', 'christmas'].includes(theme) && (
+	{['all', 'system', 'light', 'dark', 'high-contrast', 'low-contrast', 'negative', 'y2k', 'christmas', 'ai-slop'].includes(theme) && (
 		<defs>
 			<path
 				id={`logo-bracket-${logoId}`}
@@ -491,10 +491,21 @@ switch (size) {
 	)}
 	<!-- #endregion -->
 
+	<!-- #region AI Slop -->
+	{(['all', 'ai-slop'].includes(theme)) && (
+		<defs>
+			<linearGradient id="ai-gradient" x1="0" x2="100%" y1="0" y2="100%">
+				<stop offset="0" stop-color="teal" />
+				<stop offset="100%" stop-color="dodgerblue" />
+			</linearGradient>
+		</defs>
+	)}
+	<!-- #endregion -->
+
 	<!-- Logos -->
 
 	<!-- #region "Default" Logo -->
-	{(['all', 'system', 'light', 'dark', 'high-contrast', 'low-contrast', 'negative', 'christmas'].includes(theme) && ['all', 'micro'].includes(size)) && (
+	{(['all', 'system', 'light', 'dark', 'high-contrast', 'low-contrast', 'negative', 'christmas', 'ai-slop'].includes(theme) && ['all', 'micro'].includes(size)) && (
 		<svg viewBox="0 0 1100 900" data-theme={theme === 'all' ? 'system' : theme} data-size="micro" visibility={theme !== 'all' && size === 'micro' ? null : 'hidden'}>
 			<use href={`#logo-system-micro-parts-${logoId}`} class="pixelated-logo" />
 
@@ -526,7 +537,7 @@ switch (size) {
 		</svg>
 	)}
 
-	{(['all', 'system', 'light', 'dark', 'high-contrast', 'low-contrast', 'negative', 'christmas'].includes(theme) && ['all', 'mini'].includes(size)) && (
+	{(['all', 'system', 'light', 'dark', 'high-contrast', 'low-contrast', 'negative', 'christmas', 'ai-slop'].includes(theme) && ['all', 'mini'].includes(size)) && (
 		<svg viewBox="0 0 2000 900" data-theme={theme === 'all' ? 'system' : theme} data-size="mini" visibility={theme !== 'all' && size === 'mini' ? null : 'hidden'}>
 			<use href={`#logo-system-mini-parts-${logoId}`} class="pixelated-logo" />
 
@@ -558,7 +569,7 @@ switch (size) {
 		</svg>
 	)}
 
-	{(['all', 'system', 'light', 'dark', 'high-contrast', 'low-contrast', 'negative', 'christmas'].includes(theme) && ['all', 'full'].includes(size)) && (
+	{(['all', 'system', 'light', 'dark', 'high-contrast', 'low-contrast', 'negative', 'christmas', 'ai-slop'].includes(theme) && ['all', 'full'].includes(size)) && (
 		<svg viewBox="0 0 3500 900" data-theme={theme === 'all' ? 'system' : theme} data-size="full">
 			<use href={`#logo-system-full-parts-${logoId}`} class="pixelated-logo" />
 

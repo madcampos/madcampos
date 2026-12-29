@@ -5,6 +5,7 @@ import defaultSocialImage from '../../assets/images/social.png?url';
 
 import printStylesheet from '../../assets/css/print.css?url';
 
+import aiSlopThemeCss from '../../assets/css/themes/ai-slop.css?url';
 import christmasThemeCss from '../../assets/css/themes/christmas.css?url';
 import corkBoardThemeCss from '../../assets/css/themes/cork-board.css?url';
 import darkThemeCss from '../../assets/css/themes/dark.css?url';
@@ -166,6 +167,7 @@ const optimizedImage = await getImage({
 	<link rel="stylesheet" type="text/css" href={printStylesheet} media="print" />
 
 	<!-- Themes CSS -->
+	<link rel="stylesheet" type="text/css" href={aiSlopThemeCss} fetchpriority="low" />
 	<link rel="stylesheet" type="text/css" href={darkThemeCss} fetchpriority="low" />
 	<link rel="stylesheet" type="text/css" href={lightThemeCss} fetchpriority="low" />
 	<link rel="stylesheet" type="text/css" href={highContrastThemeCss} fetchpriority="low" />

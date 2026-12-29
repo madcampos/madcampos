@@ -5,6 +5,7 @@ import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import LogoSvg from '../../components/Logo/LogoSvg.astro';
 
 type LogoThemes =
+	| 'ai-slop'
 	| 'christmas'
 	// | 'cork-board'
 	| 'dark'
@@ -89,6 +90,10 @@ const styles: Record<LogoThemes, LogoStyle> = {
 	'christmas': {
 		part: { fill: 'url(#candy-cane)', stroke: '#ffe3e3', strokeWidth: '1rem' },
 		text: { fill: '#37b24d', stroke: '#133d1b', strokeWidth: '1rem', font: "'Comic Sans MS', 'Segoe Print', 'Bradley Hand', Chilanka, TSCu_Comic, casual, cursive" }
+	},
+	'ai-slop': {
+		part: { fill: 'teal' },
+		text: { fill: 'royalblue', font: "'Mecano-Light', 'Mecano', monospace", fontWeight: '300' }
 	}
 	// 'cork-board': {
 	// 	part: { fill: '#0080ff' },
