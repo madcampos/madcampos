@@ -91,6 +91,8 @@
 			}
 		}
 
+		footer hr { inline-size: 0; }
+
 		@media (max-width: 40rem) {
 			dialog {
 				header h2 { font-size: var(--font-size-4); }

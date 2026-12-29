@@ -64,7 +64,10 @@
 			}
 
 			input-wrapper { margin: 0; }
-			hr { border: none; }
+			hr {
+				border: none;
+				inline-size: 0;
+			}
 		}
 	}
 }

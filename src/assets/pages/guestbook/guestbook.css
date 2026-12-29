@@ -3,7 +3,7 @@
 @layer pages {
 	form {
 		inline-size: fit-content;
-		max-inline-size: var(--size-content-2);
+		max-inline-size: var(--size-content-3);
 		margin-inline: auto;
 
 		output {
@@ -26,6 +26,7 @@
 			hr {
 				border: none;
 				flex-shrink: 1;
+				inline-size: 0;
 			}
 		}
 	}

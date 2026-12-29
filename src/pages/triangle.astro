@@ -1,16 +1,18 @@
 ---
 import '../assets/pages/triangle/triangle.css';
 import { Icon } from 'astro-icon/components';
-import { Image } from 'astro:assets';
-import customer from '../assets/images/piramid/customer.jpg';
-import eMusk from '../assets/images/piramid/e-musk.jpg';
-import ligMa from '../assets/images/piramid/ligma.jpg';
-import mScott from '../assets/images/piramid/m-scott.jpg';
-import mrCreature from '../assets/images/piramid/mr-creature.jpg';
-import richHero from '../assets/images/piramid/rich1.png';
-import CssNakedDay from '../components/CssNakedDay/CssNakedDay.astro';
+import Logo from '../assets/images/piramid/quick-rich-club-logo.svg';
+import User1 from '../assets/images/piramid/user-1.jpg';
+import User10 from '../assets/images/piramid/user-10.jpg';
+import User2 from '../assets/images/piramid/user-2.jpg';
+import User3 from '../assets/images/piramid/user-3.jpg';
+import User4 from '../assets/images/piramid/user-4.jpg';
+import User5 from '../assets/images/piramid/user-5.jpg';
+import User6 from '../assets/images/piramid/user-6.jpg';
+import User7 from '../assets/images/piramid/user-7.jpg';
+import User8 from '../assets/images/piramid/user-8.jpg';
+import User9 from '../assets/images/piramid/user-9.jpg';
 import HtmlHead from '../components/HtmlHead/HtmlHead.astro';
-import SiteNav from '../components/SiteNav/SiteNav.astro';
 import SvgDefs from '../components/SvgDefs/SvgDefs.astro';
 ---
 <!doctype html>
@@ -27,233 +29,794 @@ import SvgDefs from '../components/SvgDefs/SvgDefs.astro';
 			<a href="#main">Skip to main content</a>
 		</skip-to-content>
 
-		<SiteNav />
-		<CssNakedDay />
+		<nav>
+			<a href="/">
+				<img src={Logo.src} alt="Quick Rich Club Logo" width="50" height="10" />
+			</a>
+
+			<ul>
+				<li><a href="#product">Product</a></li>
+				<li><a href="#how-it-works">How it works</a></li>
+				<li><a href="#pricing">Pricing</a></li>
+				<li>
+					<button type="button" popovertarget="registration-thank-you" popovertargetaction="show">Register Now</button>
+				</li>
+			</ul>
+		</nav>
 
 		<header>
-			<h1>Welcome to QuickRichClub!</h1>
+			<eye-brow>
+				<info-dot></info-dot>
+				<small>Lots of money &mdash; away from your fingertips</small>
+			</eye-brow>
+			<hgroup>
+				<h1>
+					<span>Supercharge your financial potential in</span>
+					<strong>nanoseconds</strong>
+				</h1>
+
+				<p>Start today. No sense. No content. No truths.</p>
+			</hgroup>
+
+			<aside>
+				<button type="button" data-primary popovertarget="registration-dialog" popovertargetaction="show">Register now</button>
+				<button type="button" popovertarget="registration-dialog" popovertargetaction="show">Subscribe to our newsletter</button>
+			</aside>
 		</header>
 
 		<main id="main">
-			<section id="hero">
-				<Image
-					src={richHero}
-					alt="A man with a happy face and his mouth open, holding a fist in front of his body. He is confident, he is strong, he is making money baby!"
-					loading="eager"
-					widths={[128, 256, 512, 768, 1024]}
-					width={512}
-					sizes="50vw"
-				/>
+			<hr />
 
-				<p>
-					Ready to swim in cash? Join QuickRichClub, where everyone can &ldquo;get rich quick&rdquo;! 💸
-					<tiny-text>(terms and conditions apply, mainly to everyone except you)</tiny-text>
-				</p>
+			<section id="numbers">
+				<dl>
+					<div>
+						<dt>2 in 3</dt>
+						<dd>Clients descended</dd>
+					</div>
 
-				<form method="get" action="#">
-					<input
-						id="email"
-						name="email"
-						type="email"
-						placeholder="Enter your email here"
-						aria-label="Enter your email here"
-						required
-					/>
-					<button type="submit">Join now!</button>
-				</form>
+					<div>
+						<dt>10K+</dt>
+						<dd>People lured</dd>
+					</div>
+
+					<div>
+						<dt><small>-</small>200%</dt>
+						<dd>Revenue &mdash; by any other name</dd>
+					</div>
+				</dl>
 			</section>
 
-			<section id="why">
-				<h2>Why Choose QuickRichClub?</h2>
-				<ul>
-					<li>
-						<article>
-							<picture>
-								<Icon name="mingcute:currency-bitcoin-2-line" title="An icon of the bitcoin symbol" />
-							</picture>
-							<header>
-								<h3>Unbelievable Returns</h3>
-							</header>
-							<p>No, seriously, you'd better not believe them.</p>
-						</article>
-					</li>
-					<li>
-						<article>
-							<picture>
-								<Icon name="mingcute:brain-line" title="An icon of a brain" />
-							</picture>
-							<header>
-								<h3>Team-Building Extravaganza</h3>
-							</header>
+			<hr />
+
+			<section id="product">
+				<header>
+					<p>One exclusive system. Zero boring explanations.</p>
+					<h2>Turn your worst ideas into carreer drowning opportunities</h2>
+				</header>
+
+				<p>Our load-bearing stack empowers a cutting edge vision to move the needle on numbers that refuses to remain in any chart.</p>
+				<p>Transform every idea &mdash; not only into progress, but into a formidable opportunity.</p>
+
+				<div>
+					<m-card>
+						<header>
+							<h3>Lightning-fast certainty</h3>
+						</header>
+						<card-content>
 							<p>
-								Convince your loved ones to join in and put the <fun-text>"fun"</fun-text>
-								<fun-text>"generational debt"</fun-text>!
+								Our stellar AI-adjacent engine delivers confident performative predictions to not simlply achieve results &mdash; embolden, empower, and enshrine
+								the silliest euphemisms.
 							</p>
-						</article>
-					</li>
-					<li>
-						<article>
-							<picture>
-								<Icon name="mingcute:fire-line" title="An icon of a flame" />
-							</picture>
-							<header>
-								<h3>Risk-Free!</h3>
-							</header>
-							<p>For us, anyway. For you, well, that's another story.</p>
-						</article>
-					</li>
-				</ul>
+						</card-content>
+					</m-card>
+
+					<m-card>
+						<header>
+							<h3>Advanced synergistic nimble leverage</h3>
+						</header>
+						<card-content>
+							<p>
+								Delve into paradigm-shifting opportunities, captivate every stakeholder, and leave the numbers off of the chart &mdash; put fun back in
+								&ldquo;disfunctional&rdquo;.
+							</p>
+						</card-content>
+					</m-card>
+
+					<m-card>
+						<header>
+							<h3>Postactive actions</h3>
+						</header>
+						<card-content>
+							<p>
+								Our system will suppercharge growth while you watch it, while you trust, and while you remember that momentum &mdash; unlike the website &mdash; is
+								still entirely optional.
+							</p>
+						</card-content>
+					</m-card>
+				</div>
 			</section>
 
-			<section id="steps">
-				<h2>How It "Works"?</h2>
+			<hr />
 
-				<p>You will be done in only 3 easy steps!</p>
+			<section id="how-it-works">
+				<header>
+					<p>Scientifically unverified &mdash; emotionally undeniable &mdash; spiritually non-refundable</p>
+					<h2>Three <em>simple</em> steps to an unreasonable success</h2>
+				</header>
 
 				<ol>
 					<li>
-						<h3>Join</h3>
-						<p>Hand over your hard-earned cash because why not?</p>
-						<p><tiny-text>(This is not a threat)</tiny-text></p>
+						<m-card>
+							<header>
+								<h3>Claim your dazzling account</h3>
+							</header>
+							<card-content>
+								<p>
+									Register now and share your name, address, aspirations, network, and every delicious detail that makes you an extraordinary prospect &mdash; the
+									window is closing, the clock is glowing, and tomorrow’s opportunity may already belong to someone else.
+								</p>
+							</card-content>
+						</m-card>
 					</li>
 					<li>
-						<h3>Recruit</h3>
-						<p>Annoy your friends and family until they give in.</p>
-						<p>Remember, the more they invest, the more... well, that's it.</p>
+						<m-card>
+							<header>
+								<h3>Master the three-step constellation</h3>
+							</header>
+							<card-content>
+								<p>
+									Follow our proven, peerless program &mdash; register, activate, ascend &mdash; exactly as shown, precisely as taught, and faster than every
+									sensible person can fathom not to.
+								</p>
+							</card-content>
+						</m-card>
 					</li>
 					<li>
-						<h3>Profit?!?</h3>
-						<p>Watch as your money magically does absolutely nothing.</p>
-						<p>It's like a miracle, but not the good kind.</p>
+						<m-card>
+							<header>
+								<h3>Replicate the miracle</h3>
+							</header>
+							<card-content>
+								<p>
+									Teach the same three steps to several wonderfully oblivious people, who will teach it to several more &mdash; a radiant, recursive,
+									world-changing cascade at your fingertips.
+								</p>
+							</card-content>
+						</m-card>
 					</li>
 				</ol>
 			</section>
 
-			<section id="testimonials">
-				<h2>Testimonials</h2>
+			<hr />
 
-				<ul>
-					<li>
-						<blockquote>
-							<Image
-								src={customer}
-								alt=""
-								loading="lazy"
-								widths={[64, 128, 256, 512]}
-								width={256}
-								sizes={`
-									auto,
-									(max-width: 25rem) 128px,
-									(max-width: 40rem) 256px,
-									512px
-								`}
-							/>
-							<p>QuickRichClub changed my life! Now I have plenty of free time because everyone I know avoids me!</p>
-							<small>A Truly "Satisfied" Member</small>
-						</blockquote>
-					</li>
-					<li>
-						<blockquote>
-							<Image
-								src={ligMa}
-								alt=""
-								loading="lazy"
-								widths={[64, 128, 256, 512]}
-								width={256}
-								sizes={`
-									auto,
-									(max-width: 25rem) 128px,
-									(max-width: 40rem) 256px,
-									512px
-								`}
-							/>
-							<p>I was skeptical, but now I'm a full believer... in never falling for these schemes again!</p>
-							<small>Lig Ma B.</small>
-						</blockquote>
-					</li>
-					<li>
-						<blockquote>
-							<Image
-								src={eMusk}
-								alt=""
-								loading="lazy"
-								widths={[64, 128, 256, 512]}
-								width={256}
-								sizes={`
-									auto,
-									(max-width: 25rem) 128px,
-									(max-width: 40rem) 256px,
-									512px
-								`}
-							/>
-							<p>I've never had so many people call me about investment opportunities... mainly to tell me to stop calling them.</p>
-							<small>E. Musk</small>
-						</blockquote>
-					</li>
-					<li>
-						<blockquote>
-							<Image
-								src={mScott}
-								alt=""
-								loading="lazy"
-								widths={[64, 128, 256, 512]}
-								width={256}
-								sizes={`
-									auto,
-									(max-width: 25rem) 128px,
-									(max-width: 40rem) 256px,
-									512px
-								`}
-							/>
-							<p>This is totally <em>not</em> a pyramid scheme!</p>
-							<small>M. Scott</small>
-						</blockquote>
-					</li>
-					<li>
-						<blockquote>
-							<Image
-								src={mrCreature}
-								alt=""
-								loading="lazy"
-								widths={[64, 128, 256, 512]}
-								width={256}
-								sizes={`
-									auto,
-									(max-width: 25rem) 128px,
-									(max-width: 40rem) 256px,
-									512px
-								`}
-							/>
-							<p>Thanks to QuickRichClub, I learned a valuable lesson in financial caution. Also, my friends learned how to block numbers.</p>
-							<small>Mr. Creature</small>
-						</blockquote>
-					</li>
-				</ul>
+			<section id="testimonials">
+				<header>
+					<p>Endorsed &mdash; celebrated &mdash; verified</p>
+					<h2>Listen from our cherished customers</h2>
+				</header>
+
+				<div>
+					<m-card>
+						<img src={User1.src} alt="" width="80" height="80" loading="lazy" />
+
+						<card-content>
+							<figure>
+								<blockquote>
+									<q>I gained clarity, perspective, and a recurring charge I cannot explain &mdash; in the best possible way, according to a number of people I
+										have been assured exist.</q>
+								</blockquote>
+								<figcaption><cite>Mia R. &mdash; Chief Vibes Officer, Trailblazer Division</cite></figcaption>
+							</figure>
+						</card-content>
+					</m-card>
+
+					<m-card>
+						<img src={User2.src} alt="" width="80" height="80" loading="lazy" />
+
+						<card-content>
+							<figure>
+								<blockquote>
+									<q>The webinar lasted four hours, but the promise felt immediate &mdash; immediate, immersive, and mysteriously missing from the minutes.</q>
+								</blockquote>
+								<figcaption><cite>Jamie T. &mdash; Formerly Liquid, Currently Transformative</cite></figcaption>
+							</figure>
+						</card-content>
+					</m-card>
+
+					<m-card>
+						<img src={User3.src} alt="" width="80" height="80" loading="lazy" />
+
+						<card-content>
+							<figure>
+								<blockquote>
+									<q>I followed every step except step two, skipped step three, and ignored the disclaimer &mdash; yet the result looked exactly like the result
+										they showed me, which is to say there is not much to say about it.</q>
+								</blockquote>
+								<figcaption><cite>Alex P. &mdash; Opportunity Adjacent, Synergy Enthusiast</cite></figcaption>
+							</figure>
+						</card-content>
+					</m-card>
+
+					<m-card>
+						<img src={User4.src} alt="" width="80" height="80" loading="lazy" />
+
+						<card-content>
+							<figure>
+								<blockquote>
+									<q>Within one astonishing evening, I had a new business, a new vocabulary, and somehow a completely new relationship with subtraction.</q>
+								</blockquote>
+								<figcaption><cite>Sam K. &mdash; Multiplication Evangelist</cite></figcaption>
+							</figure>
+						</card-content>
+					</m-card>
+
+					<m-card>
+						<img src={User5.src} alt="" width="80" height="80" loading="lazy" />
+
+						<card-content>
+							<figure>
+								<blockquote>
+									<q>The program taught me to captivate audiences, cultivate ambition, and forward every message marked with “ONLY A FEW LIMITED SEATS LEFT”,
+										in ALL CAPS.</q>
+								</blockquote>
+								<figcaption><cite>Nico B. &mdash; Momentum Magician</cite></figcaption>
+							</figure>
+						</card-content>
+					</m-card>
+
+					<m-card>
+						<img src={User6.src} alt="" width="80" height="80" loading="lazy" />
+
+						<card-content>
+							<figure>
+								<blockquote>
+									<q>I did not know it was possible to turbocharge nothing so quickly &mdash; but here I am, exhausted, optimistic, and waiting for tomorrow.</q>
+								</blockquote>
+								<figcaption><cite>Riley D. &mdash; Founder</cite></figcaption>
+							</figure>
+						</card-content>
+					</m-card>
+
+					<m-card>
+						<img src={User7.src} alt="" width="80" height="80" loading="lazy" />
+
+						<card-content>
+							<figure>
+								<blockquote>
+									<q>My upline calls me a trailblazer. My banker calls me under review. Thanks QuickRichClub!</q>
+								</blockquote>
+								<figcaption><cite>Casey L. &mdash; Frontier Compliance Specialist</cite></figcaption>
+							</figure>
+						</card-content>
+					</m-card>
+
+					<m-card>
+						<img src={User8.src} alt="" width="80" height="80" loading="lazy" />
+
+						<card-content>
+							<figure>
+								<blockquote>
+									<q>The steps were simple, the vision was cutting edge, and the fine print required a ladder &mdash; a load-bearing ladder of trust.</q>
+								</blockquote>
+								<figcaption><cite>Jordan V. &mdash; Vision Infrastructure Architect</cite></figcaption>
+							</figure>
+						</card-content>
+					</m-card>
+
+					<m-card>
+						<img src={User9.src} alt="" width="80" height="80" loading="lazy" />
+
+						<card-content>
+							<figure>
+								<blockquote>
+									<q>I embarked on Tuesday. By Wednesday, three friends had disappeared from the group chat. By Thursday, I felt truly empowered.</q>
+								</blockquote>
+								<figcaption><cite>Taylor M. &mdash; Cascade Coordinator</cite></figcaption>
+							</figure>
+						</card-content>
+					</m-card>
+
+					<m-card>
+						<img src={User10.src} alt="" width="80" height="80" loading="lazy" />
+
+						<card-content>
+							<figure>
+								<blockquote>
+									<q>This is the most formidable, stellar, nimble opportunity I have ever almost understood!</q>
+								</blockquote>
+								<figcaption><cite>Robin S. &mdash; Almost Understood, Highly Motivated</cite></figcaption>
+							</figure>
+						</card-content>
+					</m-card>
+				</div>
 			</section>
 
-			<section id="cta">
-				<h2>Act Now!</h2>
+			<hr />
 
-				<p>Sign up today and experience the thrill of watching your money disappear! Join QuickRichClub &mdash; the not-a-pyramid scheme that might make someone rich!</p>
-				<p><tiny-text>(spoiler: it's not you)</tiny-text></p>
+			<section id="pricing">
+				<header>
+					<p>Continue anytime &mdash; anywhere &mdash; we will find you.</p>
+					<h2>Formidable plans for every level of conviction</h2>
+				</header>
 
-				<form method="get" action="#">
-					<input
-						id="email"
-						name="email"
-						type="email"
-						placeholder="Enter your email here"
-						aria-label="Your email"
-						required
-					/>
-					<button type="submit">Access now!</button>
-				</form>
+				<div id="price-comparison">
+					<m-card>
+						<header>
+							<h3>Curious</h3>
+
+							<price-tag>
+								<sup>$</sup>
+								<strong>9</strong>
+								<sup>.99/day</sup>
+							</price-tag>
+						</header>
+
+						<card-content>
+							<small>
+								<p>For the ones &ldquo;just wanting to try&rdquo;.</p>
+								<p>Start now and continue anytime.</p>
+
+								<ul>
+									<li>Three inspirational emails</li>
+									<li>One suspicious download</li>
+									<li>Basic access to our course</li>
+									<li>Access to our abandoned discourd server</li>
+								</ul>
+							</small>
+						</card-content>
+
+						<footer>
+							<button type="button" popovertarget="registration-dialog" popovertargetaction="show">Start curious</button>
+						</footer>
+					</m-card>
+
+					<m-card>
+						<header>
+							<h3>Ambitious</h3>
+
+							<price-tag>
+								<sup>$</sup>
+								<strong>49</strong>
+								<sup>.99/day</sup>
+							</price-tag>
+						</header>
+
+						<card-content>
+							<p>For the visionaries who are empowered to do more &mdash; act now!</p>
+							<p>Believe. Feel. Do.</p>
+
+							<ul>
+								<li>Everything in Curious</li>
+								<li>A premium shade of green</li>
+								<li>A &ldquo;trusted&rdquo; checkmark to brag about</li>
+								<li>Access to our elite tier</li>
+							</ul>
+						</card-content>
+
+						<footer>
+							<button type="button" data-primary popovertarget="registration-dialog" popovertargetaction="show">Suppercharge ambition</button>
+						</footer>
+					</m-card>
+
+					<m-card>
+						<header>
+							<h3>Unbelievable</h3>
+
+							<price-tag>
+								<sup>$</sup>
+								<strong>499</strong>
+								<sup>.99/day</sup>
+							</price-tag>
+						</header>
+
+						<card-content>
+							<small>
+								<p>For the daring, the bold, the great.</p>
+								<p>All the premium feel, none of the content.</p>
+
+								<ul>
+									<li>Minority access</li>
+									<li>Your own horizon consultant</li>
+									<li>Certificate of autenticity</li>
+									<li>Astonishing premium certainty</li>
+								</ul>
+							</small>
+						</card-content>
+
+						<footer>
+							<button type="button" popovertarget="registration-dialog" popovertargetaction="show">Accept unbeliavble</button>
+						</footer>
+					</m-card>
+				</div>
+			</section>
+
+			<hr />
+
+			<section id="faq">
+				<header>
+					<p>Ask &mdash; Believe &mdash; Feel</p>
+					<h2>Frequently asked questions</h2>
+				</header>
+
+				<details name="faq">
+					<summary>Is this an opportunity?</summary>
+					<p>
+						Yes &mdash; it provides an opportunity. The website contains a design used by everyone, a sleak logo, and several confident words &mdash; which is the
+						industry standard, for not even remotely trustworthy things.
+					</p>
+				</details>
+
+				<details name="faq">
+					<summary>How quickly will I get rich?</summary>
+					<p>According to our marketing department: nanoseconds.</p>
+					<p>According to our finance department: eventually.</p>
+					<p>According to everyone with some sense of humor: not from this.</p>
+				</details>
+
+				<details name="faq">
+					<summary>Can I get a refund?</summary>
+					<p>
+						No &mdash; not only all sales are final, we probably already ran away with your money &mdash; darrinly, in a trailblazing glory, into the sunset. ✨
+					</p>
+				</details>
+
+				<details name="faq">
+					<summary>Is this page satire?</summary>
+					<p>Yes &mdash; not only that, but also a joke.</p>
+				</details>
+			</section>
+
+			<hr />
+
+			<section id="final-cta">
+				<header>
+					<h2>Your future wealth is almost here!</h2>
+					<p>Emotionally. Symbolically. Satirically.</p>
+					<p>Embark now, captivate tomorrow, and be dazzled by the lie &mdash; or at least by the slide deck.</p>
+				</header>
+
+				<button type="button" data-primary popovertarget="registration-dialog" popovertargetaction="show">Astonish yourself</button>
 			</section>
 		</main>
 
+		<dialog id="registration-dialog" popover>
+			<form method="dialog">
+				<header>
+					<h2>Create your stellar account</h2>
+
+					<button
+						type="button"
+						popovertarget="registration-dialog"
+						popovertargetaction="hide"
+					>
+						<sr-only>Close registration form</sr-only>
+						<Icon name="mingcute:close-line" aria-hidden="true" />
+					</button>
+				</header>
+
+				<dialog-content>
+					<input-wrapper>
+						<label for="registration-email">
+							<span>Email</span>
+							<input-required><strong>(Required)</strong></input-required>
+						</label>
+						<input
+							type="email"
+							name="email"
+							id="registration-email"
+							autocomplete="email"
+							placeholder="name@example.com"
+							required
+						/>
+						<input-error>Provide an email so we know where to send this amazing opportunity.</input-error>
+						<input-success>Excellent. This inbox may soon contain several emails. Our marketing team will be so thrilled!</input-success>
+					</input-wrapper>
+
+					<input-wrapper>
+						<label for="registration-password">
+							<span>Password</span>
+							<input-required><strong>(Required)</strong></input-required>
+						</label>
+						<input
+							type="password"
+							name="password"
+							id="registration-password"
+							autocomplete="new-password"
+							placeholder="Make it completely unforgettable"
+							required
+						/>
+						<input-error>Password is required to protect absolutely nothing.</input-error>
+						<input-success>We guarantee your password will not be in any leaks &mdash; maybe.</input-success>
+					</input-wrapper>
+
+					<input-wrapper>
+						<label for="registration-full-name">
+							<span>Full legal name</span>
+							<input-required><strong>(Required)</strong></input-required>
+						</label>
+						<input
+							type="text"
+							name="full-name"
+							id="registration-full-name"
+							autocomplete="name"
+							placeholder="As it appears on official documents"
+							required
+						/>
+						<input-error>We require the name behind the inevitable success.</input-error>
+						<input-success>All your base are belong to us.</input-success>
+					</input-wrapper>
+
+					<input-wrapper>
+						<label for="registration-social-security">
+							<span>Social security number</span>
+							<input-required><strong>(Required)</strong></input-required>
+						</label>
+						<input
+							type="text"
+							name="social-security-number"
+							id="registration-social-security"
+							inputmode="numeric"
+							autocomplete="off"
+							placeholder="Don't forget any digit"
+							required
+						/>
+						<input-error>Your social Security Number is required for age verification where applicable (and where not applicable too).</input-error>
+						<input-success>It's safe with us, pinkie promise.</input-success>
+					</input-wrapper>
+
+					<fieldset>
+						<legend>Credit card</legend>
+
+						<input-wrapper>
+							<label for="registration-credit-card-name">
+								<span>Name</span>
+								<input-required><strong>(Required)</strong></input-required>
+							</label>
+
+							<input
+								type="text"
+								name="cc-name"
+								id="registration-credit-card-name"
+								autocomplete="cc-name"
+								placeholder="The name on the card"
+								required
+							/>
+
+							<input-error>Without the name on the card we can't do our magic.</input-error>
+							<input-success>Thank you for the valuable information.</input-success>
+						</input-wrapper>
+
+						<input-wrapper>
+							<label for="registration-credit-card-number">
+								<span>Number</span>
+								<input-required><strong>(Required)</strong></input-required>
+							</label>
+
+							<input-wrapper>
+								<input-infix id="registration-card-brands" aria-hidden="true">
+									<span data-card-brand="generic">
+										<Icon name="mingcute:bank-card-line" />
+									</span>
+									<span data-card-brand="visa" hidden>
+										<Icon name="mingcute:visa-line" />
+									</span>
+									<span data-card-brand="mastercard" hidden>
+										<Icon name="mingcute:mastercard-line" />
+									</span>
+									<span data-card-brand="amex" hidden>
+										<icon name="mingcute:american-express-line" />
+									</span>
+									<span data-card-brand="discover" hidden>
+										<Icon name="mingcute:bank-card-line" />
+									</span>
+									<span data-card-brand="jcb" hidden>
+										<Icon name="mingcute:jcb-japan-credit-bureau-line" />
+									</span>
+									<span data-card-brand="diners" hidden>
+										<Icon name="mingcute:diners-club-line" />
+									</span>
+									<span data-card-brand="unionpay" hidden>
+										<Icon name="mingcute:bank-card-line" />
+									</span>
+								</input-infix>
+								<input
+									type="text"
+									name="cc-number"
+									id="registration-credit-card-number"
+									inputmode="numeric"
+									autocomplete="off"
+									placeholder="XXXX XXXX XXXX XXXX"
+									required
+								/>
+							</input-wrapper>
+
+							<input-error>A credit-card number is required.</input-error>
+							<input-success>Our credit has just expanded.</input-success>
+						</input-wrapper>
+
+						<div class="cols-2">
+							<input-wrapper>
+								<label for="registration-credit-card-expiry">
+									<span>Expiration date</span>
+									<input-required><strong>(Required)</strong></input-required>
+								</label>
+
+								<input
+									type="text"
+									name="cc-exp"
+									id="registration-credit-card-expiry"
+									inputmode="numeric"
+									autocomplete="cc-exp"
+									placeholder="MM/YY"
+									pattern="[01]\d/\d{2}"
+									required
+								/>
+
+								<input-error>The card's expiry date in the format "MM/YY".</input-error>
+								<input-success>You will never expire in your hearts.</input-success>
+							</input-wrapper>
+
+							<input-wrapper>
+								<label for="registration-credit-card-sec">
+									<span>Security code</span>
+									<input-required><strong>(Required)</strong></input-required>
+								</label>
+
+								<input
+									type="text"
+									name="cc-csc"
+									id="registration-credit-card-sec"
+									inputmode="numeric"
+									autocomplete="cc-csc"
+									placeholder="XXX"
+									required
+								/>
+
+								<input-error>This is the most important part and you know it...</input-error>
+								<input-success>It will be secure with us.</input-success>
+							</input-wrapper>
+						</div>
+					</fieldset>
+
+					<input-wrapper>
+						<label for="registration-maiden-name">
+							<span>Mother&rsquo;s maiden name</span>
+							<input-required><strong>(Required)</strong></input-required>
+						</label>
+
+						<input
+							type="text"
+							name="mother-maiden-name"
+							id="registration-maiden-name"
+							autocomplete="off"
+							placeholder="Mom's name here"
+							required
+						/>
+
+						<input-error>Every great opportunity asks about your maternal lineage.</input-error>
+						<input-success>Mama would be proud.</input-success>
+					</input-wrapper>
+
+					<input-wrapper>
+						<label for="registration-childhood-pet">
+							<span>Name of your childhood pet</span>
+							<input-required><strong>(Required)</strong></input-required>
+						</label>
+
+						<input
+							type="text"
+							name="childhood-pet"
+							id="registration-childhood-pet"
+							autocomplete="off"
+							placeholder="Furball"
+							required
+						/>
+
+						<input-error>Your first co-investor has apparently been omitted.</input-error>
+						<input-success>The pet is now qualified as a senior consultant.</input-success>
+					</input-wrapper>
+
+					<input-wrapper>
+						<label for="registration-childhood-neighborhood">
+							<span>Neighborhood where you grew up</span>
+							<input-required><strong>(Required)</strong></input-required>
+						</label>
+						<input
+							type="text"
+							name="childhood-neighborhood"
+							id="registration-childhood-neighborhood"
+							autocomplete="off"
+							placeholder="The Sticks"
+							required
+						/>
+						<input-error>Tell us where the road to opportunity began.</input-error>
+						<input-success>It is really the sticks, eh?</input-success>
+					</input-wrapper>
+
+					<input-wrapper>
+						<input-wrapper>
+							<input
+								type="checkbox"
+								name="tos-accepted"
+								id="registration-tos"
+								required
+							/>
+
+							<label for="registration-tos">
+								<span>By clicking this checkbox you confirm that all the information provided is truthful, poetic, and legally binding.
+									<br />
+									<small>Any information provided may and will be used by us, our partners, our third-party providers, our fourth-party providers, and our
+										fifth-party providers.
+										<br />
+										<small>You've been warned 💖</small>
+									</small>
+								</span>
+								<input-required><strong>(Required)</strong></input-required>
+							</label>
+						</input-wrapper>
+
+						<input-error>Agree to disagree, but you have to agree to the agreeable agreement.</input-error>
+						<input-success>Thank you</input-success>
+					</input-wrapper>
+				</dialog-content>
+
+				<footer>
+					<button type="submit" data-primary>Complete registration</button>
+				</footer>
+			</form>
+		</dialog>
+
+		<dialog id="registration-thank-you" popover>
+			<dialog-content>
+				<div>
+					<h2>Thank you for registering!</h2>
+
+					<hr />
+
+					<div>
+						<p>Your place in our success pipeline is secured.</p>
+						<p>We will respond in the next 239485792 business days.</p>
+					</div>
+				</div>
+			</dialog-content>
+
+			<footer>
+				<button type="button" popovertarget="registration-thank-you" popovertargetaction="hide">Close</button>
+			</footer>
+		</dialog>
+
 		<footer>
-			<p id="small-print">
-				By providing your email you subscribe to a lifetime supply of Sildenafil, also known as "Magic Blue Pills" or "Daddy Little Helpers".
+			<p>
+				<small>
+					By continuing, you (hereby called &ldquo;You&rdquo;) acknowledge, accept, assign, and otherwise surrender your soul, shadow, future birthdays, personal
+					mythology, and any unclaimed lucky assets, including but not limited to socks, underwear, farts, and tears to the sole proprietor and owner of the website
+					(hereby called &ldquo;Us&rdquo;), as defined in the present document in this version, and any subsequent versions present, future, past, or yet to be thought.
+					<br />
+					<small>Your participation constitutes irrevocable consent to every current, future, imaginary, and retroactive, preactive, postactive, and reactive term,
+						including arbitrary continuation, unilateral interpretation, planetary venue, zero-hour notice, and your obligation to disclose whereabouts, regrets, and
+						emergency stash or hoard of snacks and toys.
+						<br />
+						<small>This agreement remains valid for the duration of eternity, after eternity, before the big bang, until the heat death of the universe, during business
+							days, holidays, vacation days, and during any weekends not expressly recognized by the applicable calendar.
+							<br />
+							<small>If any provision is deemed invalid, bogus, confusing, wildly overreaching, or unfair in a technically correct way (the best kind of correct), the
+								remaining provisions shall expand to fill the resulting void in it's entirety, including any extra gaps precluded or not by this agreement and shall
+								be interpreted by a committee of absent lawyers.
+								<br />
+								<small>Nothing in this sentence creates an obligation, warranty, promise, or meaningful and logical explanation, unless it does.
+									<br />
+									<small>This page was created as satire, and as a joke.
+										<br />
+										<small>Please don't sue me.
+											<br />
+											<small>XOXO K THX BYE</small>
+										</small>
+									</small>
+								</small>
+							</small>
+						</small>
+					</small>
+				</small>
 			</p>
 		</footer>
 		<iab-escape></iab-escape>

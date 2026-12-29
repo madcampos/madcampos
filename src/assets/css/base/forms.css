@@ -142,7 +142,7 @@
 
 		&:focus-visible {
 			border-color: var(--button-focus-border-color);
-			background-color: var(--button-focus-bg);
+			background: var(--button-focus-bg);
 			color: var(--button-focus-color);
 			outline: var(--focus-outline);
 			outline-offset: var(--size-1);
@@ -153,21 +153,21 @@
 		&:hover {
 			outline-color: var(--button-hover-border-color);
 			border-color: var(--button-hover-border-color);
-			background-color: var(--button-hover-bg);
+			background: var(--button-hover-bg);
 			color: var(--button-hover-color);
 		}
 
 		&:active {
 			outline-color: var(--button-active-border-color);
 			border-color: var(--button-active-border-color);
-			background-color: var(--button-active-bg);
+			background: var(--button-active-bg);
 			color: var(--button-active-color);
 		}
 
 		&:is(:disabled, [aria-disabled]) {
 			outline-color: var(--button-disabled-border-color);
 			border-color: var(--button-disabled-border-color);
-			background-color: var(--button-disabled-bg);
+			background: var(--button-disabled-bg);
 			color: var(--button-disabled-color);
 			cursor: not-allowed;
 		}
@@ -184,14 +184,14 @@
 	:is(input, button):is([type='submit'], [data-primary]) {
 		outline-color: var(--button-primary-border-color);
 		border-color: var(--button-primary-border-color);
-		background-color: var(--button-primary-bg);
+		background: var(--button-primary-bg);
 		color: var(--button-primary-color);
 	}
 
 	:is(input, button):is([type='reset'], [data-secondary]) {
 		outline-color: var(--button-secondary-border-color);
 		border-color: var(--button-secondary-border-color);
-		background-color: var(--button-secondary-bg);
+		background: var(--button-secondary-bg);
 		color: var(--button-secondary-color);
 	}
 
@@ -247,7 +247,7 @@
 
 	input[type='file']:focus-visible::file-selector-button {
 		border-color: var(--button-focus-color);
-		background-color: var(--button-focus-bg);
+		background: var(--button-focus-bg);
 		color: var(--button-focus-color);
 		outline: var(--focus-outline);
 		outline-offset: var(--size-1);
@@ -256,14 +256,14 @@
 	input[type='file']::file-selector-button:hover {
 		outline-color: var(--button-hover-color);
 		border-color: var(--button-hover-color);
-		background-color: var(--button-hover-bg);
+		background: var(--button-hover-bg);
 		color: var(--button-hover-color);
 	}
 
 	input[type='file']::file-selector-button:active {
 		outline-color: var(--button-active-color);
 		border-color: var(--button-active-color);
-		background-color: var(--button-active-bg);
+		background: var(--button-active-bg);
 		color: var(--button-active-color);
 	}
 
@@ -273,7 +273,7 @@
 		&::file-selector-button {
 			outline-color: var(--button-disabled-color);
 			border-color: var(--button-disabled-color);
-			background-color: var(--button-disabled-bg);
+			background: var(--button-disabled-bg);
 			color: var(--button-disabled-color);
 			cursor: not-allowed;
 		}
