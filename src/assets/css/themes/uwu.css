@@ -372,7 +372,7 @@
 		}
 	}
 
-	:is([data-theme='uwu'] tag-list, tag-list[data-theme='uwu']) ul { list-style: none; }
+	:is([data-theme='uwu'] tag-list, tag-list[data-theme='uwu'], [data-theme='uwu'] m-webrings, m-webrings[data-theme='uwu']) ul { list-style: none; }
 
 	[data-theme='uwu'] :is(a, button, input, select), :is(a, button, input, select)[data-theme='uwu'] {
 		animation: 1s steps(5) infinite uwu-cursor-hand;
