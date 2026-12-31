@@ -11,6 +11,7 @@ themeImages:
   hacker: ./assets/hacker/01-corny-unicorn.png
   uwu: ./assets/uwu/01-corny-unicorn.png
   halloween: ./assets/halloween/01-corny-unicorn.png
+  ai-slop: ./assets/ai-slop/01-corny-unicorn.png
 techStack:
   - HTML
   - CSS

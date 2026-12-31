@@ -82,19 +82,17 @@
 		--highlight-mark-color: var(--gray-10);
 
 		/* Table styles */
-		--table-header-bg: var(--theme-9);
-		--table-header-color: var(--gray-2);
+		--table-header-bg: var(--surface-1);
+		--table-header-color: var(--text-1);
 		--table-header-border: var(--border-size) var(--border-style) var(--theme-color);
 
-		--table-rows-odd: var(--surface-1);
-		--table-rows-even: var(--surface-2);
-		--table-rows-hover: var(--surface-3);
+		--table-rows-odd: var(--surface-2);
+		--table-rows-even: var(--surface-3);
+		--table-rows-hover: var(--surface-1);
 
-		--table-footer-bg: var(--theme-12);
+		--table-footer-bg: var(--surface-1);
 		--table-footer-color: var(--text-2);
 		--table-footer-border: var(--border-size) var(--border-style) var(--theme-color);
-
-		/* TODO: tweak inputs, progress and meter */
 
 		/* Input styles */
 		--input-bg: var(--surface-2);
@@ -152,41 +150,27 @@
 		--progress-hover-bg: var(--surface-1);
 		--progress-hover-fg: var(--accent-color);
 		--progress-hover-border-color: var(--accent-color);
-		--progress-indeterminate-border-style: dotted;
-		--progress-indeterminate-fg: linear-gradient(
-			to right,
-			transparent 0,
-			var(--theme-color) 0,
-			var(--theme-color) var(--size-3),
-			transparent var(--size-3)
+		--progress-indeterminate-border-style: solid;
+		--progress-indeterminate-fg: radial-gradient(
+			circle at center,
+			var(--theme-color) var(--size-1),
+			transparent var(--size-1)
 		);
 		--progress-indeterminate-size: var(--size-3);
-		--progress-indeterminate-static-fg: linear-gradient(
-			to right,
-			transparent 0,
-			var(--theme-color) 0,
-			var(--theme-color) var(--size-3),
-			transparent var(--size-3),
-			transparent calc(var(--size-3) * 2),
-			var(--theme-color) calc(var(--size-3) * 2),
-			var(--theme-color) calc(var(--size-3) * 3),
-			transparent calc(var(--size-3) * 3),
-			transparent calc(var(--size-3) * 4),
-			var(--theme-color) calc(var(--size-3) * 4),
-			var(--theme-color) calc(var(--size-3) * 5),
-			transparent calc(var(--size-3) * 5)
-		);
+		--progress-indeterminate-static-fg:
+			radial-gradient(circle at 10% center, var(--theme-color) var(--size-1), transparent var(--size-1)),
+			radial-gradient(circle at 50% center, var(--theme-color) var(--size-1), transparent var(--size-1)),
+			radial-gradient(circle at 90% center, var(--theme-color) var(--size-1), transparent var(--size-1));
 		--progress-indeterminate-static-size: calc(var(--size-3) * 5);
 
 		/* Meter styles */
 		--meter-background: var(--surface-2);
-		--meter-optimal-color: var(--green-6);
-		--meter-suboptimal-color: var(--yellow-6);
-		--meter-subsuboptimal-color: var(--red-6);
+		--meter-optimal-color: var(--green-10);
+		--meter-suboptimal-color: var(--orange-8);
+		--meter-subsuboptimal-color: var(--red-10);
 		--meter-size-adjust: calc(var(--border-size) * 2);
 		--meter-border: var(--border-size) solid var(--theme-color);
 
-		/* TODO */
 		/* Note styles */
 		--note-success-bg: var(--green-11);
 		--note-success-color: var(--lime-2);
@@ -201,7 +185,6 @@
 		--note-debug-bg: var(--purple-10);
 		--note-debug-color: var(--violet-2);
 
-		/* TODO */
 		/* Baseline colors */
 		--baseline-high-color: var(--green-6);
 		--baseline-high-bg: var(--green-10);
@@ -216,16 +199,14 @@
 		--baseline-to-be-removed-color: var(--red-7);
 		--baseline-to-be-removed-bg: var(--red-12);
 
-		/* TODO */
 		/* Tag list colors */
 		--tag-bg: var(--surface-2);
-		--tag-color: var(--text-2);
+		--tag-color: var(--text-1);
 		--tag-hover-bg: var(--accent-color);
 		--tag-hover-color: var(--surface-1);
 		--tag-focus-bg: var(--surface-2);
 		--tag-focus-color: var(--theme-color);
 
-		/* TODO */
 		/* Logo styles */
 		--logo-part-color: url(#ai-gradient);
 		--logo-part-stroke: var(--theme-0);
@@ -244,53 +225,49 @@
 		--logo-noise-color: var(--theme-color);
 
 		--logo-part-hover-color: url(#ai-gradient);
-		--logo-part-hover-stroke: transparent;
+		--logo-part-hover-stroke: var(--accent-12);
 		--logo-extras-hover-color: var(--link-active-color);
 		--logo-extras-hover-stroke: transparent;
 		--logo-text-hover-color: var(--theme-color);
 		--logo-text-hover-stroke: transparent;
 
 		--logo-part-focus-color: url(#ai-gradient);
-		--logo-part-focus-stroke: transparent;
+		--logo-part-focus-stroke: var(--accent-0);
 		--logo-extras-focus-color: var(--secondary-color);
 		--logo-extras-focus-stroke: transparent;
 		--logo-text-focus-color: var(--theme-color);
 		--logo-text-focus-stroke: transparent;
 
-		--logo-part-active-color: url(#ai-gradient);
-		--logo-part-active-stroke: transparent;
+		--logo-part-active-color: var(--theme-12);
+		--logo-part-active-stroke: var(--theme-12);
 		--logo-extras-active-color: var(--link-active-color);
 		--logo-extras-active-stroke: transparent;
 		--logo-text-active-color: var(--link-active-color);
 		--logo-text-active-stroke: transparent;
 
-		/* TODO: add noise filter */
 		/* Avatar styles */
 		--avatar-overlay: radial-gradient(circle at bottom, var(--accent-color), var(--theme-color));
-		--avatary-overlay-opacity: 0.8;
+		--avatary-overlay-opacity: 0.6;
 		--avatary-overlay-hover-opacity: 0.4;
 		--avatary-overlay-blend-mode: multiply;
 
-		/* TODO */
 		/* Old Buttons */
-		--old-button-border: none;
+		--old-button-border: var(--border-size) var(--theme-12) var(--border-style);
 		--old-button-border-visibility: hidden;
-		--old-button-tint: none;
-		--old-button-blend-mode: normal;
-		--old-button-border-radius: 0.2rem;
+		--old-button-tint: color-mix(in srgb, var(--theme-12), transparent 70%);
+		--old-button-blend-mode: multiply;
+		--old-button-border-radius: 0.5rem;
 
-		/* TODO */
 		/* Card */
 		--card-image-radius: var(--radius-6);
 		--card-image-shape: squircle;
 
-		/* TODO */
 		/* Wheel of fortune */
-		--wheel-stroke: color-mix(in srgb, var(--yellow-10), var(--yellow-6));
-		--wheel-fill: var(--yellow-6);
+		--wheel-stroke: var(--accent-12);
+		--wheel-fill: var(--accent-0);
 
-		--wheel-spinner-fill: var(--yellow-6);
-		--wheel-spinner-fill-shadow: color-mix(in srgb, var(--yellow-10), transparent);
+		--wheel-spinner-fill: var(--accent-12);
+		--wheel-spinner-fill-shadow: var(--accent-0);
 
 		--wheel-segment-stroke: var(--wheel-fill);
 
@@ -298,29 +275,29 @@
 		--list-highlight-color: black;
 		--wheel-highlight-filter: brightness(1.7) saturate(1.7) drop-shadow(0 0 var(--size-4) color-mix(in srgb, var(--yellow-6), transparent));
 
-		--wheel-segment-1-bg: var(--red-9);
+		--wheel-segment-1-bg: var(--theme-0);
 		--wheel-segment-1-color: white;
-		--wheel-segment-2-bg: var(--lime-11);
+		--wheel-segment-2-bg: var(--theme-1);
 		--wheel-segment-2-color: white;
-		--wheel-segment-3-bg: var(--choco-8);
+		--wheel-segment-3-bg: var(--theme-2);
 		--wheel-segment-3-color: white;
-		--wheel-segment-4-bg: var(--blue-8);
+		--wheel-segment-4-bg: var(--theme-3);
 		--wheel-segment-4-color: white;
-		--wheel-segment-5-bg: var(--yellow-7);
-		--wheel-segment-5-color: black;
-		--wheel-segment-6-bg: var(--teal-9);
+		--wheel-segment-5-bg: var(--theme-4);
+		--wheel-segment-5-color: white;
+		--wheel-segment-6-bg: var(--theme-5);
 		--wheel-segment-6-color: white;
-		--wheel-segment-7-bg: var(--pink-8);
+		--wheel-segment-7-bg: var(--theme-6);
 		--wheel-segment-7-color: white;
-		--wheel-segment-8-bg: var(--orange-10);
+		--wheel-segment-8-bg: var(--theme-7);
 		--wheel-segment-8-color: white;
-		--wheel-segment-9-bg: var(--cyan-10);
+		--wheel-segment-9-bg: var(--theme-8);
 		--wheel-segment-9-color: white;
-		--wheel-segment-10-bg: var(--jungle-10);
+		--wheel-segment-10-bg: var(--theme-9);
 		--wheel-segment-10-color: white;
-		--wheel-segment-11-bg: var(--indigo-10);
+		--wheel-segment-11-bg: var(--theme-10);
 		--wheel-segment-11-color: white;
-		--wheel-segment-12-bg: var(--purple-11);
+		--wheel-segment-12-bg: var(--theme-11);
 		--wheel-segment-12-color: white;
 
 		/* Fonts */
@@ -330,7 +307,7 @@
 
 		/* Icons */
 		--details-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath fill='teal' d='M15.707 11.293a1 1 0 0 1 0 1.414l-5.657 5.657a1 1 0 1 1-1.414-1.414l4.95-4.95l-4.95-4.95a1 1 0 0 1 1.414-1.414z'/%3E%3C/svg%3E");
-		--select-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cpath fill='%230080ff' d='M12.707 15.707a1 1 0 0 1-1.414 0L5.636 10.05A1 1 0 1 1 7.05 8.636l4.95 4.95l4.95-4.95a1 1 0 0 1 1.414 1.414z'/%3E%3C/g%3E%3C/svg%3E");
+		--select-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cpath fill='teal' d='M12.707 15.707a1 1 0 0 1-1.414 0L5.636 10.05A1 1 0 1 1 7.05 8.636l4.95 4.95l4.95-4.95a1 1 0 0 1 1.414 1.414z'/%3E%3C/g%3E%3C/svg%3E");
 
 		/* Global settings */
 		accent-color: var(--theme-color);
@@ -345,7 +322,15 @@
 		}
 	}
 
-	/* TODO: add obnoxious gradient to all headers */
+	[data-theme='ai-slop'] :is(h1, h2, h3, h4, h5, h6),
+	:is(h1, h2, h3, h4, h5, h6)[data-theme='ai-slop'] {
+		background-image: linear-gradient(to top left, var(--theme-0) 40%, color-mix(in lab, var(--gray-0), var(--theme-12) 70%), var(--accent-0) 60%);
+		-webkit-background-clip: text;
+		background-clip: text;
+		color: transparent;
+
+		code { color: var(--text-1); }
+	}
 
 	:is([data-theme='ai-slop'] site-nav, site-nav[data-theme='ai-slop']) {
 		background: color-mix(in srgb, var(--theme-12), transparent 80%);
@@ -357,6 +342,21 @@
 
 	[data-theme='ai-slop'] decorated-line,
 	decorated-line[data-theme='ai-slop'] { [data-theme] { display: none; } }
+
+	[data-theme='ai-slop'] wheel-of-fortune,
+	wheel-of-fortune[data-theme='ai-slop'] { button { background: var(--surface-1); } }
+
+	[data-theme='ai-slop'] m-avatar::before,
+	m-avatar[data-theme='ai-slop']::before {
+		display: block;
+		position: absolute;
+		inset: 0;
+		content: '';
+		opacity: 0.6;
+		backdrop-filter: var(--filter-noise);
+		mix-blend-mode: multiply;
+		z-index: 1;
+	}
 
 	[data-theme='ai-slop'] m-logo,
 	m-logo[data-theme='ai-slop'] {
@@ -388,7 +388,6 @@
 		}
 	}
 
-	/* TODO: add slop images */
 	:is([data-theme='ai-slop'] themed-image, themed-image[data-theme='ai-slop']) {
 		:has(img[data-theme-image='ai-slop']) img {
 			display: none;

@@ -11,7 +11,7 @@ themeImages:
   y2k: ./assets/y2k/30-fallout-walkthrough.jpg
   hacker: ./assets/hacker/30-fallout-walkthrough.png
   uwu: ./assets/uwu/30-fallout-walkthrough.png
-  halloween: ./assets/halloween/30-fallout-walkthrough.png
+  ai-slop: ./assets/ai-slop/30-fallout-walkthrough.png
 techStack:
   - HTML
   - CSS
