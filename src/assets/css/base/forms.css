@@ -548,6 +548,7 @@
 		min-inline-size: var(--size-content-0);
 		max-inline-size: var(--size-content-2);
 		block-size: var(--size-3);
+		overflow: clip;
 
 		&::-webkit-progress-bar { background: var(--progress-bg); }
 		&::-webkit-progress-value { background: var(--progress-fg); }
@@ -597,6 +598,7 @@
 		min-inline-size: var(--size-content-0);
 		max-inline-size: var(--size-content-2);
 		block-size: var(--size-3);
+		overflow: clip;
 
 		&::-webkit-meter-bar {
 			block-size: calc(var(--size-3) - var(--meter-size-adjust));
