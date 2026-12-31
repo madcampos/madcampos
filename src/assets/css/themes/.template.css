@@ -332,12 +332,16 @@
 		}
 	}
 
-	:is([data-theme='TEMPLATE'] themed-image, themed-image[data-theme='TEMPLATE']) {
-		:has(img[data-theme-image='TEMPLATE']) img {
-			display: none;
+	[data-theme='TEMPLATE'] themed-image:has(img[data-theme-image='TEMPLATE']) img {
+		display: none;
 
-			&[data-theme-image='TEMPLATE'] { display: block; }
-		}
+		&:where([data-theme-image='TEMPLATE']) { display: block; }
+	}
+
+	themed-image[data-theme='TEMPLATE']:has(img[data-theme-image='TEMPLATE']) img {
+		display: none !important;
+
+		&[data-theme-image='TEMPLATE'] { display: block !important; }
 	}
 
 	:is([data-theme='TEMPLATE'] code-wrapper, code-wrapper[data-theme='TEMPLATE']) pre {

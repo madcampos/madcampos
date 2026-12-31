@@ -12,6 +12,7 @@ themeImages:
   hacker: ./assets/hacker/05-sdrlog.png
   uwu: ./assets/uwu/05-sdrlog.png
   halloween: ./assets/halloween/05-sdrlog.png
+  ai-slop: ./assets/ai-slop/05-sdrlog.png
 techStack:
   - HTML
   - CSS

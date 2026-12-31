@@ -430,12 +430,16 @@
 		}
 	}
 
-	:is([data-theme='uwu'] themed-image, themed-image[data-theme='uwu']) {
-		:has(img[data-theme-image='uwu']) img {
-			display: none;
+	[data-theme='uwu'] themed-image:has(img[data-theme-image='uwu']) img {
+		display: none;
 
-			&[data-theme-image='uwu'] { display: block; }
-		}
+		&:where([data-theme-image='uwu']) { display: block; }
+	}
+
+	themed-image[data-theme='uwu']:has(img[data-theme-image='uwu']) img {
+		display: none !important;
+
+		&[data-theme-image='uwu'] { display: block !important; }
 	}
 
 	[data-theme='uwu'] m-logo,

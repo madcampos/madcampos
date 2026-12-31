@@ -297,12 +297,16 @@
 		}
 	}
 
-	:is([data-theme='halloween'] themed-image, themed-image[data-theme='halloween']) {
-		:has(img[data-theme-image='halloween']) img {
-			display: none;
+	[data-theme='halloween'] themed-image:has(img[data-theme-image='halloween']) img {
+		display: none;
 
-			&[data-theme-image='halloween'] { display: block; }
-		}
+		&:where([data-theme-image='halloween']) { display: block; }
+	}
+
+	themed-image[data-theme='halloween']:has(img[data-theme-image='halloween']) img {
+		display: none !important;
+
+		&[data-theme-image='halloween'] { display: block !important; }
 	}
 
 	:is([data-theme='halloween'] code-wrapper, code-wrapper[data-theme='halloween']) pre {

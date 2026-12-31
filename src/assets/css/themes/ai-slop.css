@@ -246,10 +246,10 @@
 		--logo-text-active-stroke: transparent;
 
 		/* Avatar styles */
-		--avatar-overlay: radial-gradient(circle at bottom, var(--accent-color), var(--theme-color));
-		--avatary-overlay-opacity: 0.6;
-		--avatary-overlay-hover-opacity: 0.4;
-		--avatary-overlay-blend-mode: multiply;
+		--avatar-overlay: url('./ai-slop/avatar-overlay.png');
+		--avatary-overlay-opacity: 1;
+		--avatary-overlay-hover-opacity: 0;
+		--avatary-overlay-blend-mode: normal;
 
 		/* Old Buttons */
 		--old-button-border: var(--border-size) var(--theme-12) var(--border-style);
@@ -388,12 +388,16 @@
 		}
 	}
 
-	:is([data-theme='ai-slop'] themed-image, themed-image[data-theme='ai-slop']) {
-		:has(img[data-theme-image='ai-slop']) img {
-			display: none;
+	[data-theme='ai-slop'] themed-image:has(img[data-theme-image='ai-slop']) img {
+		display: none;
 
-			&[data-theme-image='ai-slop'] { display: block; }
-		}
+		&:where([data-theme-image='ai-slop']) { display: block; }
+	}
+
+	themed-image[data-theme='ai-slop']:has(img[data-theme-image='ai-slop']) img {
+		display: none !important;
+
+		&[data-theme-image='ai-slop'] { display: block !important; }
 	}
 
 	:is([data-theme='ai-slop'] code-wrapper, code-wrapper[data-theme='ai-slop']) pre {

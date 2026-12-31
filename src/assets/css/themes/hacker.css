@@ -286,12 +286,16 @@
 		}
 	}
 
-	:is([data-theme='hacker'] themed-image, themed-image[data-theme='hacker']) {
-		:has(img[data-theme-image='hacker']) img {
-			display: none;
+	[data-theme='hacker'] themed-image:has(img[data-theme-image='hacker']) img {
+		display: none;
 
-			&[data-theme-image='hacker'] { display: block; }
-		}
+		&:where([data-theme-image='hacker']) { display: block; }
+	}
+
+	themed-image[data-theme='hacker']:has(img[data-theme-image='hacker']) img {
+		display: none !important;
+
+		&[data-theme-image='hacker'] { display: block !important; }
 	}
 
 	[data-theme='hacker'] m-logo,

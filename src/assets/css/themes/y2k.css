@@ -330,12 +330,16 @@
 		[data-theme] { display: none; }
 	}
 
-	:is([data-theme='y2k'] themed-image, themed-image[data-theme='y2k']) {
-		:has(img[data-theme-image='y2k']) img {
-			display: none;
+	[data-theme='y2k'] themed-image:has(img[data-theme-image='y2k']) img {
+		display: none;
 
-			&[data-theme-image='y2k'] { display: block; }
-		}
+		&:where([data-theme-image='y2k']) { display: block; }
+	}
+
+	themed-image[data-theme='y2k']:has(img[data-theme-image='y2k']) img {
+		display: none !important;
+
+		&[data-theme-image='y2k'] { display: block !important; }
 	}
 
 	[data-theme='y2k'] m-logo,

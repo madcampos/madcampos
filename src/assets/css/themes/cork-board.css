@@ -275,12 +275,16 @@
 		}
 	}
 
-	:is([data-theme='cork-board'] themed-image, themed-image[data-theme='cork-board']) {
-		:has(img[data-theme-image='cork-board']) img {
-			display: none;
+	[data-theme='cork-board'] themed-image:has(img[data-theme-image='cork-board']) img {
+		display: none;
 
-			&[data-theme-image='hacker'] { display: block; }
-		}
+		&:where([data-theme-image='cork-board']) { display: block; }
+	}
+
+	themed-image[data-theme='cork-board']:has(img[data-theme-image='cork-board']) img {
+		display: none !important;
+
+		&[data-theme-image='cork-board'] { display: block !important; }
 	}
 
 	:is([data-theme='cork-board'] code-wrapper, code-wrapper[data-theme='cork-board']) pre {

@@ -13,6 +13,7 @@ import Webrings from '../components/Webrings/Webrings.astro';
 import { encodeEmail } from '../utils/email';
 
 import avatar from '../../public/assets/images/me.jpg';
+import aiSlopAvatar from '../assets/css/themes/ai-slop/avatar.png';
 import hackerAvatar from '../assets/css/themes/hacker/avatar.png';
 import halloweenAvatar from '../assets/css/themes/halloween/avatar.png';
 import uwuAvatar from '../assets/css/themes/uwu/avatar.png';
@@ -83,10 +84,11 @@ import y2kAvatar from '../assets/css/themes/y2k/avatar.png';
 					extraClasses={['u-photo', 'photo']}
 					format="jpg"
 					themeImages={{
-						uwu: uwuAvatar,
-						y2k: y2kAvatar,
-						hacker: hackerAvatar,
-						halloween: halloweenAvatar
+						'uwu': uwuAvatar,
+						'y2k': y2kAvatar,
+						'hacker': hackerAvatar,
+						'halloween': halloweenAvatar,
+						'ai-slop': aiSlopAvatar
 					}}
 				/>
 			</m-avatar>

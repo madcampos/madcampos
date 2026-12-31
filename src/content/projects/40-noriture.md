@@ -11,6 +11,7 @@ themeImages:
   hacker: ./assets/hacker/40-noriture.png
   uwu: ./assets/uwu/40-noriture.png
   halloween: ./assets/halloween/40-noriture.png
+  ai-slop: ./assets/ai-slop/40-noriture.png
 techStack:
   - Cloudflare Worker Pages
   - Hono
